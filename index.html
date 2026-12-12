@@ -1,66 +1,129 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="manifest.json" />
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="description" content="حساسيات وجرافيكس فري فاير لكل هاتف: فحص أداء ومعلومات الجهاز، إعدادات جاهزة، تدريب، أدوات، ومساعد ذكي." />
+  <meta name="theme-color" content="#0B0C10" />
+  <meta property="og:title" content="FF PRO SENSI" />
+  <meta property="og:description" content="حساسيات وجرافيكس فري فاير لكل هاتف بجودة عرض عالية وتنظيم متكامل" />
   <title>FF PRO SENSI</title>
-  <!-- خط Inter وخطوط عربية مناسبة للواجهة -->
+
+  <!-- خطوط عربية وإنجليزية -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Inter:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
   <!-- FontAwesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
   <style>
+    :root {
+      --bg-base: #0B0C10;
+      --bg-surface: #141722;
+      --bg-elevated: #1B1F2E;
+      --accent-primary: #FF2A54;
+      --accent-secondary: #FFB800;
+      --accent-success: #10B981;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --dpi-scale: 1;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
     body {
       font-family: 'Cairo', 'Inter', sans-serif;
-      background-color: #0D0E12;
-      color: #FFFFFF;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 85% 0%, rgba(255, 42, 84, 0.11), transparent 42%),
+        radial-gradient(circle at 10% 18%, rgba(255, 184, 0, 0.06), transparent 36%);
+      color: var(--text-main);
       overflow-x: hidden;
     }
+
     .font-num {
       font-family: 'Inter', 'Cairo', sans-serif;
       font-variant-numeric: tabular-nums;
     }
+
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
+
     .no-scrollbar {
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
     .tab-content-anim {
-      animation: fadeSlide .22s ease-out;
+      animation: fadeSlide 0.22s ease-out;
     }
+
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
     .active-nav {
-      background-color: rgba(255, 42, 84, 0.14);
+      background-color: rgba(255, 42, 84, 0.16);
       color: #FF2A54 !important;
+      border-color: rgba(255, 42, 84, 0.35) !important;
+    }
+
+    .uhd-card {
+      background: linear-gradient(180deg, rgba(22, 26, 38, 0.94) 0%, rgba(17, 20, 30, 0.96) 100%);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .uhd-panel {
+      background-color: #0D1017;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .hero-title-4k {
+      font-size: clamp(1.85rem, 3.2vw, 3.25rem);
+      line-height: 1.18;
     }
   </style>
 </head>
-<body class="bg-[#0D0E12] text-white min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col selection:bg-[#FF2A54]/30 selection:text-white">
+
+  <!-- شريط التقدم العلوي -->
+  <div id="ff-prog" class="fixed top-0 right-0 h-0.5 bg-gradient-to-l from-[#FFB800] via-[#FF2A54] to-[#FF2A54] z-[70]" style="width: 0%;"></div>
 
   <!-- رأس الصفحة -->
-  <header class="sticky top-0 z-30 bg-[#0D0E12]/90 backdrop-blur border-b border-white/10 px-4 py-3">
-    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
-      <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-right">
-        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FF2A54] to-[#990F2B] flex items-center justify-center shadow-lg shadow-[#FF2A54]/30">
+  <header id="main-header" class="sticky top-0 z-30 bg-[#0B0C10]/90 backdrop-blur-md border-b border-white/10 px-4 py-3">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+      <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-right group">
+        <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FF2A54] to-[#990F2B] flex items-center justify-center shadow-lg shadow-[#FF2A54]/30 group-hover:scale-105 transition">
           <i class="fa-solid fa-crosshairs text-white text-sm"></i>
         </span>
-        <span class="font-num text-lg font-extrabold tracking-wide text-white">
-          FF PRO <span class="text-[#FF2A54]">SENSI</span>
-        </span>
+        <div>
+          <span class="font-num text-lg sm:text-xl font-extrabold tracking-wide text-white block leading-none">
+            FF PRO <span class="text-[#FF2A54]">SENSI</span>
+          </span>
+          <span id="header-quality-badge" class="text-[10px] text-[#94A3B8] font-bold">4K Ultra Clarity</span>
+        </div>
       </button>
 
-      <div class="flex items-center gap-2">
-        <select id="dialect-select" onchange="changeDialect(this.value)" aria-label="اختر اللهجة" class="bg-[#161821] border border-white/10 rounded-xl px-2.5 py-1.5 text-xs font-bold text-white outline-none focus:border-[#FF2A54]">
+      <div id="header-controls" class="flex items-center gap-2">
+        <button onclick="openSearch()" aria-label="بحث" class="bg-[#141722] hover:bg-[#1E2333] border border-white/10 w-9 h-9 rounded-xl text-[#94A3B8] hover:text-white transition flex items-center justify-center">
+          <i class="fa-solid fa-magnifying-glass text-xs"></i>
+        </button>
+
+        <select id="dialect-select" onchange="changeDialect(this.value)" aria-label="اختر اللهجة" class="bg-[#141722] border border-white/10 rounded-xl px-2.5 py-2 text-xs font-bold text-white outline-none focus:border-[#FF2A54] transition">
           <option value="ar">العربية الفصحى</option>
           <option value="eg">مصري</option>
           <option value="sa">خليجي</option>
@@ -72,25 +135,27 @@
   </header>
 
   <!-- المحتوى الرئيسي -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 pt-5 pb-24 space-y-6">
+  <main id="main-content" class="flex-1 max-w-6xl w-full mx-auto px-4 pt-5 pb-24 space-y-6">
 
-    <!-- القسم الافتتاحي الأول داخل main -->
+    <!-- 1) قسم الهواتف -->
     <section id="tab-phones" class="tab-section tab-content-anim space-y-4">
-      <div class="bg-[#161821] border border-white/10 rounded-2xl p-4 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="uhd-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 id="phones-title" class="text-lg font-extrabold text-white flex items-center gap-2">
+            <h2 id="phones-title" class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
               <i class="fa-solid fa-mobile-screen text-[#FF2A54]"></i>
               <span>حساسيات الهواتف</span>
             </h2>
-            <p id="phones-sub" class="text-xs text-[#8E94A5]">اختر هاتفك لعرض الحساسية وحجم زر الضرب والـ DPI</p>
+            <p id="phones-sub" class="text-xs text-[#94A3B8] mt-0.5">اختر هاتفك لعرض الحساسية وحجم زر الضرب والـ DPI</p>
           </div>
-          <div class="flex gap-2">
-            <button onclick="copyAllSensitivity()" class="bg-[#FF2A54] hover:bg-[#e02046] text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
-              <i class="fa-solid fa-copy"></i> نسخ الكل
+          <div class="flex flex-wrap gap-2">
+            <button onclick="copyAllSensitivity()" class="bg-[#FF2A54] hover:bg-[#e02046] text-white text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+              <i class="fa-solid fa-copy"></i>
+              <span>نسخ الكل</span>
             </button>
-            <button onclick="shareCurrentSensitivity()" class="bg-[#0D0E12] hover:bg-[#1D202C] border border-white/10 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
-              <i class="fa-solid fa-share-nodes"></i> مشاركة
+            <button onclick="shareCurrentSensitivity()" class="uhd-panel hover:bg-[#1B1F2E] text-white text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+              <i class="fa-solid fa-share-nodes"></i>
+              <span>مشاركة</span>
             </button>
           </div>
         </div>
@@ -99,67 +164,106 @@
         <div id="phone-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
 
         <!-- تفاصيل الحساسية الحالية -->
-        <div id="current-phone-box" class="bg-[#0D0E12] border border-white/10 rounded-2xl p-4 space-y-3"></div>
+        <div id="current-phone-box" class="uhd-panel rounded-2xl p-4 space-y-3"></div>
       </div>
     </section>
 
-    <!-- تبويب المحرك الذكي -->
+    <!-- 2) قسم المحرك: أداء الجهاز ومعلوماته في مكان مستقل -->
     <section id="tab-engine" class="tab-section hidden tab-content-anim space-y-4">
-      <div class="bg-[#161821] border border-white/10 rounded-2xl p-4 space-y-3">
-        <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
-          <i class="fa-solid fa-microchip text-[#FFB800]"></i>
-          <span>محرك فحص الجهاز</span>
-        </h2>
-        <p class="text-xs text-[#8E94A5]">اختبر مواصفات متصفحك وشاشتك لتوليد توليفة حساسية مناسبة.</p>
-        <div id="engine-specs" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs"></div>
-        <button onclick="runSmartEngine()" class="bg-[#FF2A54] hover:bg-[#e02046] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
-          توليد حساسية مخصصة الآن
-        </button>
-        <div id="engine-result" class="text-xs text-[#FFB800] font-bold"></div>
-      </div>
-    </section>
-
-    <!-- تبويب 400 خيار -->
-    <section id="tab-options400" class="tab-section hidden tab-content-anim space-y-4">
-      <div class="bg-[#161821] border border-white/10 rounded-2xl p-4 space-y-3">
-        <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
-          <i class="fa-solid fa-layer-group text-[#FF2A54]"></i>
-          <span>إعدادات متقدمة وخيارات جاهزة</span>
-        </h2>
-        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-          <button onclick="switchSub400('pro', this)" class="sub400-btn bg-[#FF2A54] text-white text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">
-            إعدادات احترافية
+      <div class="uhd-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+              <i class="fa-solid fa-microchip text-[#FFB800]"></i>
+              <span>أداء الجهاز ومعلوماته</span>
+            </h2>
+            <p class="text-xs text-[#94A3B8] mt-0.5">خانة مستقلة لفحص مواصفات الشاشة والمعالج والأداء وتوليد حساسية مخصصة.</p>
+          </div>
+          <button onclick="runSmartEngine()" class="bg-[#FF2A54] hover:bg-[#e02046] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>فحص وتوليد حساسية</span>
           </button>
         </div>
+
+        <!-- بطاقة معلومات الجهاز المستقلة -->
+        <div class="uhd-panel rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-[#FFB800]">معلومات العتاد والشاشة</span>
+            <span id="device-grade-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-400">جاهز للفحص</span>
+          </div>
+          <div id="engine-specs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs"></div>
+        </div>
+
+        <!-- بطاقة تقييم الأداء والتوليفة الناتجة -->
+        <div class="uhd-panel rounded-2xl p-4 space-y-3">
+          <div class="text-xs font-extrabold text-white">تقييم الأداء والتوصية المخصصة</div>
+          <div id="engine-result" class="text-xs text-[#FFB800] font-bold leading-relaxed">
+            اضغط على «فحص وتوليد حساسية» لقراءة بيانات جهازك وحساب توليفة مناسبة.
+          </div>
+          <div id="engine-generated-box" class="hidden pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+            <span id="engine-generated-summary" class="text-xs text-gray-200 font-num"></span>
+            <button onclick="applyEnginePreset()" class="bg-emerald-500 hover:bg-emerald-600 text-[#0B0C10] text-xs font-extrabold px-3.5 py-2 rounded-xl transition">
+              تطبيق على تبويب الهواتف
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) قسم الخيارات الجاهزة والإعدادات المتقدمة -->
+    <section id="tab-options400" class="tab-section hidden tab-content-anim space-y-4">
+      <div class="uhd-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+            <i class="fa-solid fa-layer-group text-[#FF2A54]"></i>
+            <span>إعدادات متقدمة وخيارات جاهزة</span>
+          </h2>
+          <p class="text-xs text-[#94A3B8] mt-0.5">كل خيار مفصول في خانه واضحة لتسهيل التصفح والاختيار.</p>
+        </div>
+
+        <div id="sub400-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="switchSub400('pro', this)" class="sub400-btn bg-[#FF2A54] text-white text-xs font-bold px-3.5 py-2 rounded-xl shrink-0 transition">
+            إعدادات احترافية
+          </button>
+          <button onclick="switchSub400('gen200', this)" class="sub400-btn bg-[#0D1017] text-[#94A3B8] hover:text-white text-xs font-bold px-3.5 py-2 rounded-xl border border-white/10 shrink-0 transition">
+            ⚡ 200 إعداد جاهز
+          </button>
+        </div>
+
         <div id="sub400-content" class="space-y-3"></div>
       </div>
     </section>
 
-    <!-- تبويب التدريب -->
+    <!-- 4) قسم التدريب -->
     <section id="tab-training" class="tab-section hidden tab-content-anim space-y-4">
-      <div class="bg-[#161821] border border-white/10 rounded-2xl p-4 space-y-3">
+      <div class="uhd-card rounded-2xl p-4 sm:p-5 space-y-3">
         <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
           <i class="fa-solid fa-bullseye text-[#FFB800]"></i>
           <span>اختبار سرعة اللمس والهيدشوت</span>
         </h2>
-        <p class="text-xs text-[#8E94A5]">اضغط على الهدف بأسرع ما يمكن لقياس استجابة لمسك.</p>
-        <div class="flex items-center justify-between bg-[#0D0E12] border border-white/10 rounded-xl p-3 text-xs">
-          <span>النقاط: <strong id="train-score" class="font-num text-[#FFB800] text-base">0</strong></span>
-          <button onclick="hitTarget()" class="bg-[#FF2A54] hover:bg-[#e02046] text-white font-bold px-4 py-2 rounded-xl">
-            <i class="fa-solid fa-crosshairs"></i> إصابة الهدف
-          </button>
+        <p class="text-xs text-[#94A3B8]">اضغط على الهدف بأسرع ما يمكن لقياس استجابة لمسك.</p>
+        <div class="flex items-center justify-between uhd-panel rounded-xl p-3.5 text-xs">
+          <span>النقاط: <strong id="train-score" class="font-num text-[#FFB800] text-lg">0</strong></span>
+          <div class="flex gap-2">
+            <button onclick="resetTraining()" class="bg-[#141722] hover:bg-[#1E2333] border border-white/10 text-[#94A3B8] hover:text-white font-bold px-3 py-2 rounded-xl transition">
+              تصفير
+            </button>
+            <button onclick="hitTarget()" class="bg-[#FF2A54] hover:bg-[#e02046] text-white font-bold px-4 py-2 rounded-xl transition">
+              <i class="fa-solid fa-crosshairs"></i> إصابة الهدف
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- تبويب الجرافيكس -->
+    <!-- 5) قسم الجرافيكس -->
     <section id="tab-graphics" class="tab-section hidden tab-content-anim space-y-4">
-      <div class="bg-[#161821] border border-white/10 rounded-2xl p-4 space-y-3">
+      <div class="uhd-card rounded-2xl p-4 sm:p-5 space-y-3">
         <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
           <i class="fa-solid fa-gauge-high text-[#FF2A54]"></i>
           <span>إعدادات الجرافيكس والفريمات</span>
         </h2>
-        <ul class="text-xs text-[#8E94A5] space-y-2 leading-relaxed">
+        <ul class="text-xs text-[#94A3B8] space-y-2 leading-relaxed uhd-panel rounded-xl p-4">
           <li>• الجرافيكس: <strong class="text-white">ناعم / قياسي</strong> لتقليل حمل المعالج.</li>
           <li>• معدل الإطارات: <strong class="text-white">مرتفع / فائق</strong> حسب دعم الشاشة والحرارة.</li>
           <li>• الظلال والفلترة: <strong class="text-white">إيقاف</strong> لثبات الفريمات في المواجهات القريبة.</li>
@@ -167,29 +271,29 @@
       </div>
     </section>
 
-    <!-- تبويب الأدوات -->
+    <!-- 6) قسم الأدوات -->
     <section id="tab-tools" class="tab-section hidden tab-content-anim space-y-4">
-      <div class="bg-[#161821] border border-white/10 rounded-2xl p-4 space-y-3">
+      <div class="uhd-card rounded-2xl p-4 sm:p-5 space-y-3">
         <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
           <i class="fa-solid fa-screwdriver-wrench text-[#FFB800]"></i>
           <span>حاسبة DPI السريعة</span>
         </h2>
         <div class="flex gap-2">
-          <input id="dpi-base" type="number" value="360" min="200" max="800" class="flex-1 bg-[#0D0E12] border border-white/10 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-[#FF2A54]" />
-          <button onclick="calcDpi()" class="bg-[#FF2A54] hover:bg-[#e02046] text-white text-xs font-bold px-4 py-2 rounded-xl">حساب</button>
+          <input id="dpi-base" type="number" value="360" min="200" max="800" class="flex-1 uhd-panel rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-[#FF2A54]" />
+          <button onclick="calcDpi()" class="bg-[#FF2A54] hover:bg-[#e02046] text-white text-xs font-bold px-4 py-2 rounded-xl transition">حساب</button>
         </div>
         <p id="dpi-out" class="text-xs text-[#FFB800] font-bold">DPI المقترح الآمن: 480</p>
       </div>
     </section>
 
-    <!-- تبويب الأمان -->
+    <!-- 7) قسم الأمان -->
     <section id="tab-safety" class="tab-section hidden tab-content-anim space-y-4">
-      <div class="bg-[#161821] border border-white/10 rounded-2xl p-4 space-y-2.5">
+      <div class="uhd-card rounded-2xl p-4 sm:p-5 space-y-2.5">
         <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
           <i class="fa-solid fa-shield-halved text-emerald-400"></i>
           <span>الأمان والخصوصية</span>
         </h2>
-        <p class="text-xs text-[#8E94A5] leading-relaxed">
+        <p class="text-xs text-[#94A3B8] leading-relaxed uhd-panel rounded-xl p-4">
           هذا الموقع لا يعدّل أي ملفات داخل اللعبة ولا يطلب بيانات حسابك. جميع تفضيلاتك تُحفظ محلياً على متصفحك فقط.
         </p>
       </div>
@@ -198,33 +302,33 @@
   </main>
 
   <!-- شريط التنقل السفلي -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 bg-[#161821]/95 backdrop-blur border-t border-white/10 px-2 py-1.5">
-    <div class="max-w-5xl mx-auto flex items-center justify-between gap-1 overflow-x-auto no-scrollbar">
-      <button onclick="switchTab('phones', this)" data-tab="phones" class="nav-item active-nav flex-1 min-w-[68px] flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[#8E94A5] hover:text-white transition">
+  <nav id="bottom-nav" class="fixed bottom-0 inset-x-0 z-30 bg-[#141722]/95 backdrop-blur-md border-t border-white/10 px-2 py-1.5">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-1 overflow-x-auto no-scrollbar">
+      <button onclick="switchTab('phones', this)" data-tab="phones" class="nav-item active-nav flex-1 min-w-[68px] flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[#94A3B8] hover:text-white border border-transparent transition">
         <i class="fa-solid fa-mobile-screen text-base mb-1"></i>
         <span class="text-[11px] font-bold">الهواتف</span>
       </button>
-      <button onclick="switchTab('engine', this)" data-tab="engine" class="nav-item flex-1 min-w-[68px] flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[#8E94A5] hover:text-white transition">
+      <button onclick="switchTab('engine', this)" data-tab="engine" class="nav-item flex-1 min-w-[68px] flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[#94A3B8] hover:text-white border border-transparent transition">
         <i class="fa-solid fa-microchip text-base mb-1"></i>
         <span class="text-[11px] font-bold">المحرك</span>
       </button>
-      <button onclick="switchTab('options400', this)" data-tab="options400" class="nav-item flex-1 min-w-[68px] flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[#8E94A5] hover:text-white transition">
+      <button onclick="switchTab('options400', this)" data-tab="options400" class="nav-item flex-1 min-w-[68px] flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[#94A3B8] hover:text-white border border-transparent transition">
         <i class="fa-solid fa-layer-group text-base mb-1"></i>
         <span class="text-[11px] font-bold">400 خيار</span>
       </button>
-      <button onclick="switchTab('training', this)" data-tab="training" class="nav-item flex-1 min-w-[68px] flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[#8E94A5] hover:text-white transition">
+      <button onclick="switchTab('training', this)" data-tab="training" class="nav-item flex-1 min-w-[68px] flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[#94A3B8] hover:text-white border border-transparent transition">
         <i class="fa-solid fa-bullseye text-base mb-1"></i>
         <span class="text-[11px] font-bold">التدريب</span>
       </button>
-      <button onclick="switchTab('graphics', this)" data-tab="graphics" class="nav-item flex-1 min-w-[68px] flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[#8E94A5] hover:text-white transition">
+      <button onclick="switchTab('graphics', this)" data-tab="graphics" class="nav-item flex-1 min-w-[68px] flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[#94A3B8] hover:text-white border border-transparent transition">
         <i class="fa-solid fa-gauge-high text-base mb-1"></i>
         <span class="text-[11px] font-bold">الجرافيكس</span>
       </button>
-      <button onclick="switchTab('tools', this)" data-tab="tools" class="nav-item flex-1 min-w-[68px] flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[#8E94A5] hover:text-white transition">
+      <button onclick="switchTab('tools', this)" data-tab="tools" class="nav-item flex-1 min-w-[68px] flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[#94A3B8] hover:text-white border border-transparent transition">
         <i class="fa-solid fa-screwdriver-wrench text-base mb-1"></i>
         <span class="text-[11px] font-bold">الأدوات</span>
       </button>
-      <button onclick="switchTab('safety', this)" data-tab="safety" class="nav-item flex-1 min-w-[68px] flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[#8E94A5] hover:text-white transition">
+      <button onclick="switchTab('safety', this)" data-tab="safety" class="nav-item flex-1 min-w-[68px] flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[#94A3B8] hover:text-white border border-transparent transition">
         <i class="fa-solid fa-shield-halved text-base mb-1"></i>
         <span class="text-[11px] font-bold">الأمان</span>
       </button>
@@ -232,21 +336,21 @@
   </nav>
 
   <!-- إشعار منبثق (Toast) -->
-  <div id="ff-toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[80] bg-[#161821] border border-[#FF2A54]/60 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl hidden transition"></div>
+  <div id="ff-toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[80] bg-[#141722] border border-[#FF2A54]/60 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl hidden transition"></div>
 
   <!-- نافذة حوار بسيطة -->
   <div id="ff-dialog" class="fixed inset-0 z-[75] bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-[#161821] border border-white/15 rounded-2xl w-full max-w-sm p-4 space-y-3">
+    <div class="uhd-card rounded-2xl w-full max-w-sm p-4 space-y-3">
       <h3 id="ff-dialog-title" class="text-sm font-extrabold text-white">تأكيد</h3>
-      <p id="ff-dialog-msg" class="text-xs text-[#8E94A5] leading-relaxed"></p>
+      <p id="ff-dialog-msg" class="text-xs text-[#94A3B8] leading-relaxed"></p>
       <div class="flex justify-end gap-2 pt-1">
-        <button onclick="closeModal('ff-dialog')" class="bg-[#0D0E12] border border-white/10 text-xs font-bold text-white px-3.5 py-2 rounded-xl">إلغاء</button>
+        <button onclick="closeModal('ff-dialog')" class="uhd-panel text-xs font-bold text-white px-3.5 py-2 rounded-xl">إلغاء</button>
         <button id="ff-dialog-ok" class="bg-[#FF2A54] text-xs font-bold text-white px-4 py-2 rounded-xl">موافق</button>
       </div>
     </div>
   </div>
 
-  <!-- السكربت الأساسي للتطبيق -->
+  <!-- السكربت الأساسي الموحد -->
   <script>
     const PHONES_DB = [
       { id: 1, name: 'Samsung Galaxy A55 5G', cpu: 'Exynos 1480 • 120Hz', sensi: { general: 192, redDot: 186, scope2x: 178, scope4x: 168, sniper: 108, freeLook: 138 }, fireBtn: 48, dpi: 520 },
@@ -265,9 +369,19 @@
       en: { title: 'Phone Sensitivities', sub: 'Pick your phone to view sensitivity, fire button, and DPI' }
     };
 
+    const APP_SET = (() => {
+      try { return { haptic: true, ...(JSON.parse(localStorage.getItem('ff_settings')) || {}) }; }
+      catch (e) { return { haptic: true }; }
+    })();
+
     let currentPhone = PHONES_DB[0];
-    let favorites = JSON.parse(localStorage.getItem('ff_favs') || '[]');
+    let lastEnginePreset = null;
+    let favorites = (() => {
+      try { return JSON.parse(localStorage.getItem('ff_favs') || '[]'); }
+      catch (e) { return []; }
+    })();
     let trainScore = 0;
+    let currentTabName = 'phones';
 
     function showToast(msg) {
       const t = document.getElementById('ff-toast');
@@ -293,16 +407,33 @@
     }
 
     function copyTextValue(val, label = 'النص') {
+      const done = () => {
+        showToast(`تم نسخ ${label}`);
+        if (APP_SET.haptic && navigator.vibrate) {
+          try { navigator.vibrate(25); } catch (e) {}
+        }
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(val).then(done).catch(() => fallbackCopy(val, done));
+      } else {
+        fallbackCopy(val, done);
+      }
+    }
+
+    function fallbackCopy(val, onSuccess) {
       try {
         const ta = document.createElement('textarea');
         ta.value = val;
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
         document.body.appendChild(ta);
+        ta.focus();
         ta.select();
-        document.execCommand('copy');
+        const ok = document.execCommand('copy');
         document.body.removeChild(ta);
-        showToast(`تم نسخ ${label}`);
+        if (ok) onSuccess();
+        else showToast('تعذر النسخ تلقائياً');
       } catch (e) {
         showToast('تعذر النسخ تلقائياً');
       }
@@ -317,7 +448,15 @@
     }
 
     function shareCurrentSensitivity() {
-      copyAllSensitivity();
+      const payload = {
+        title: 'FF PRO SENSI',
+        text: `🔥 حساسيات ${currentPhone.name}\n${formatPhoneSens(currentPhone)}`
+      };
+      if (navigator.share) {
+        navigator.share(payload).catch(() => {});
+      } else {
+        copyAllSensitivity();
+      }
     }
 
     function renderCurrentPhone() {
@@ -338,19 +477,27 @@
         <div class="flex items-center justify-between gap-2">
           <div>
             <div class="text-sm font-extrabold text-white">${currentPhone.name}</div>
-            <div class="text-[11px] text-[#8E94A5]">${currentPhone.cpu}</div>
+            <div class="text-[11px] text-[#94A3B8]">${currentPhone.cpu}</div>
           </div>
-          <button onclick="toggleFav(${currentPhone.id})" class="bg-[#161821] border border-white/10 rounded-xl px-3 py-1.5 text-xs font-bold ${isFav ? 'text-[#FFB800]' : 'text-[#8E94A5]'}">
+          <button onclick="toggleFav(${currentPhone.id})" class="bg-[#141722] hover:bg-[#1E2333] border border-white/10 rounded-xl px-3 py-1.5 text-xs font-bold transition ${isFav ? 'text-[#FFB800]' : 'text-[#94A3B8]'}">
             <i class="fa-solid fa-star"></i> ${isFav ? 'في المفضلة' : 'حفظ'}
           </button>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-          ${items.map(([k, v]) => `<div class="bg-[#161821] border border-white/5 rounded-xl p-2.5"><span class="text-[11px] text-[#8E94A5] block">${k}</span><strong class="font-num text-base text-white">${v}</strong></div>`).join('')}
+          ${items.map(([k, v]) => `
+            <div class="bg-[#141722] border border-white/5 rounded-xl p-2.5">
+              <span class="text-[11px] text-[#94A3B8] block">${k}</span>
+              <strong class="font-num text-base text-white">${v}</strong>
+            </div>
+          `).join('')}
         </div>
       `;
     }
 
-    function selectPhone(phone) {
+    function selectPhone(phoneOrId) {
+      const phone = typeof phoneOrId === 'object' && phoneOrId !== null
+        ? phoneOrId
+        : PHONES_DB.find(p => p.id === Number(phoneOrId));
       if (!phone) return;
       currentPhone = phone;
       document.querySelectorAll('.phone-pick-btn').forEach(btn => {
@@ -365,7 +512,7 @@
       const idx = favorites.findIndex(f => f.id === id);
       if (idx >= 0) favorites.splice(idx, 1);
       else {
-        const found = PHONES_DB.find(p => p.id === id);
+        const found = PHONES_DB.find(p => p.id === id) || (currentPhone.id === id ? currentPhone : null);
         if (found) favorites.push(found);
       }
       localStorage.setItem('ff_favs', JSON.stringify(favorites));
@@ -374,33 +521,47 @@
     }
 
     function applyPresetObj(preset) {
+      if (!preset) return;
       currentPhone = {
         ...currentPhone,
         name: preset.name,
+        cpu: preset.cpu || currentPhone.cpu,
         sensi: { ...preset.sensi },
         fireBtn: preset.fireBtn,
         dpi: preset.dpi
       };
+      document.querySelectorAll('.phone-pick-btn').forEach(btn => {
+        const active = Number(btn.dataset.pid) === currentPhone.id;
+        btn.classList.toggle('border-[#FF2A54]', active);
+        btn.classList.toggle('bg-[#FF2A54]/10', active);
+      });
       renderCurrentPhone();
       switchTab('phones');
       showToast(`تم تطبيق: ${preset.name}`);
     }
 
-    function changeDialect(lang) {
+    function changeDialect(lang, silent = false) {
       const d = DIALECTS[lang] || DIALECTS.ar;
-      if (document.getElementById('phones-title')) {
-        document.getElementById('phones-title').innerHTML = `<i class="fa-solid fa-mobile-screen text-[#FF2A54]"></i><span>${d.title}</span>`;
+      localStorage.setItem('ff_dialect', lang);
+      const titleEl = document.getElementById('phones-title');
+      const subEl = document.getElementById('phones-sub');
+      if (titleEl) {
+        titleEl.innerHTML = `<i class="fa-solid fa-mobile-screen text-[#FF2A54]"></i><span>${d.title}</span>`;
       }
-      if (document.getElementById('phones-sub')) {
-        document.getElementById('phones-sub').textContent = d.sub;
+      if (subEl) {
+        subEl.textContent = d.sub;
       }
-      showToast('تم تغيير اللهجة');
+      if (!silent) showToast('تم تغيير اللهجة');
     }
 
     function switchTab(tabName, btnEl) {
-      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
       const target = document.getElementById('tab-' + tabName);
-      if (target) target.classList.remove('hidden');
+      if (!target) return;
+
+      currentTabName = tabName;
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      target.classList.remove('hidden');
+
       document.querySelectorAll('.nav-item').forEach(nb => {
         nb.classList.toggle('active-nav', nb.dataset.tab === tabName);
       });
@@ -408,20 +569,71 @@
         document.querySelectorAll('.nav-item').forEach(nb => nb.classList.remove('active-nav'));
         btnEl.classList.add('active-nav');
       }
+
+      document.querySelectorAll('#ff-top button').forEach(x => {
+        const active = x.dataset.t === tabName;
+        x.classList.toggle('text-[#FF2A54]', active);
+        x.classList.toggle('bg-[#FF2A54]/15', active);
+        x.classList.toggle('text-[#94A3B8]', !active);
+      });
+
+      const tabLabels = window.__FF_TABS || [];
+      const foundTab = tabLabels.find(t => t[0] === tabName);
+      document.title = (foundTab ? foundTab[1] + ' | ' : '') + 'FF PRO SENSI';
+
+      if (location.hash.slice(1) !== tabName) {
+        try { history.replaceState(null, '', '#' + tabName); }
+        catch (e) { location.hash = tabName; }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+
+      const activeNavBtn = document.querySelector('.nav-item.active-nav');
+      if (activeNavBtn && activeNavBtn.scrollIntoView) {
+        activeNavBtn.scrollIntoView({ inline: 'center', block: 'nearest' });
+      }
+
+      if (tabName === 'ffconnect' && typeof window.renderFFConnect === 'function') {
+        window.renderFFConnect();
+      }
+      if (tabName === 'engine' && !document.getElementById('engine-specs').dataset.loaded) {
+        runSmartEngine(true);
+      }
     }
 
     function switchSub400(key, btn) {
       document.querySelectorAll('.sub400-btn').forEach(b => {
         b.classList.remove('bg-[#FF2A54]', 'text-white');
-        b.classList.add('bg-[#0D0E12]', 'text-[#8E94A5]');
+        b.classList.add('bg-[#0D1017]', 'text-[#94A3B8]');
       });
       if (btn) {
-        btn.classList.remove('bg-[#0D0E12]', 'text-[#8E94A5]');
+        btn.classList.remove('bg-[#0D1017]', 'text-[#94A3B8]');
         btn.classList.add('bg-[#FF2A54]', 'text-white');
       }
       const box = document.getElementById('sub400-content');
-      if (key === 'pro' && box) {
-        box.innerHTML = `<div class="bg-[#0D0E12] border border-white/10 rounded-xl p-3 text-xs text-[#8E94A5]">اختر «⚡ 200 إعداد جاهز» لاستعراض وتصفية الإعدادات حسب السلاح ومعدل التحديث.</div>`;
+      if (!box) return;
+
+      if (key === 'pro') {
+        box.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="uhd-panel rounded-xl p-3.5 space-y-1.5">
+              <div class="text-xs font-extrabold text-white">توليفة المواجهات القريبة (Rush)</div>
+              <p class="text-[11px] text-[#94A3B8] leading-relaxed">رفع العام والنقطة الحمراء مع زر ضرب متوسط لاستجابة سريعة في الاشتباك المباشر.</p>
+              <button onclick="applyPresetObj({ name: 'احترافي • Rush قريب', sensi: { general: 197, redDot: 191, scope2x: 182, scope4x: 172, sniper: 103, freeLook: 142 }, fireBtn: 48, dpi: 530 })" class="mt-2 bg-[#FF2A54] hover:bg-[#e02046] text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                تطبيق التوليفة
+              </button>
+            </div>
+            <div class="uhd-panel rounded-xl p-3.5 space-y-1.5">
+              <div class="text-xs font-extrabold text-white">توليفة الثبات والمدى المتوسط</div>
+              <p class="text-[11px] text-[#94A3B8] leading-relaxed">موازنة العدسات 2x و4x لتقليل الانحراف أثناء التتبع والثبات على الهدف.</p>
+              <button onclick="applyPresetObj({ name: 'احترافي • ثبات ومدى متوسط', sensi: { general: 189, redDot: 183, scope2x: 175, scope4x: 165, sniper: 108, freeLook: 134 }, fireBtn: 47, dpi: 495 })" class="mt-2 bg-[#FF2A54] hover:bg-[#e02046] text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                تطبيق التوليفة
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (key === 'gen200' && typeof window.renderGen200 === 'function') {
+        window.renderGen200();
       }
     }
 
@@ -432,37 +644,122 @@
       showToast('إصابة موفقة 🎯');
     }
 
-    function calcDpi() {
-      const base = Math.max(200, Math.min(800, Number(document.getElementById('dpi-base').value) || 360));
-      const rec = Math.min(600, Math.round(base * 1.33));
-      document.getElementById('dpi-out').textContent = `DPI المقترح الآمن: ${rec}`;
+    function resetTraining() {
+      trainScore = 0;
+      const el = document.getElementById('train-score');
+      if (el) el.textContent = '0';
+      showToast('تم تصفير النقاط');
     }
 
-    function runSmartEngine() {
+    function calcDpi() {
+      const raw = Number(document.getElementById('dpi-base').value) || 360;
+      const base = Math.max(200, Math.min(800, raw));
+      const rec = Math.min(600, Math.round(base * 1.33));
+      document.getElementById('dpi-out').textContent = `DPI المقترح الآمن: ${rec} (بناءً على عرض أساسي ${base})`;
+    }
+
+    function runSmartEngine(quiet = false) {
       const specs = document.getElementById('engine-specs');
       const res = document.getElementById('engine-result');
+      const badge = document.getElementById('device-grade-badge');
+      const genBox = document.getElementById('engine-generated-box');
+      const genSummary = document.getElementById('engine-generated-summary');
+
       const cores = navigator.hardwareConcurrency || 6;
+      const mem = navigator.deviceMemory ? `${navigator.deviceMemory} GB` : 'تلقائي';
       const w = window.screen.width || 390;
+      const h = window.screen.height || 844;
+      const dpr = Number((window.devicePixelRatio || 1).toFixed(2));
+      const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || 'Mobile/Web';
+
+      let tierLabel = 'متوسط / متوازن';
+      if (cores >= 8 && dpr >= 2.5) tierLabel = 'عالي الأداء / 4K-FHD+';
+      else if (cores <= 4) tierLabel = 'اقتصادي / موفر للطاقة';
+
       if (specs) {
+        specs.dataset.loaded = '1';
         specs.innerHTML = `
-          <div class="bg-[#0D0E12] rounded-xl p-2.5"><span class="text-[#8E94A5] block">الأنوية</span><strong class="font-num text-white">${cores} Cores</strong></div>
-          <div class="bg-[#0D0E12] rounded-xl p-2.5"><span class="text-[#8E94A5] block">العرض</span><strong class="font-num text-white">${w}px</strong></div>
-          <div class="bg-[#0D0E12] rounded-xl p-2.5"><span class="text-[#8E94A5] block">الاستجابة</span><strong class="font-num text-emerald-400">ممتازة</strong></div>
+          <div class="bg-[#141722] border border-white/5 rounded-xl p-2.5">
+            <span class="text-[#94A3B8] block">الأنوية</span>
+            <strong class="font-num text-sm text-white">${cores} Cores</strong>
+          </div>
+          <div class="bg-[#141722] border border-white/5 rounded-xl p-2.5">
+            <span class="text-[#94A3B8] block">الذاكرة</span>
+            <strong class="font-num text-sm text-white">${mem}</strong>
+          </div>
+          <div class="bg-[#141722] border border-white/5 rounded-xl p-2.5">
+            <span class="text-[#94A3B8] block">الأبعاد</span>
+            <strong class="font-num text-sm text-white">${w}×${h}</strong>
+          </div>
+          <div class="bg-[#141722] border border-white/5 rounded-xl p-2.5">
+            <span class="text-[#94A3B8] block">كثافة البكسل</span>
+            <strong class="font-num text-sm text-[#FFB800]">${dpr}x</strong>
+          </div>
+          <div class="bg-[#141722] border border-white/5 rounded-xl p-2.5">
+            <span class="text-[#94A3B8] block">النظام</span>
+            <strong class="text-sm text-white truncate block">${platform}</strong>
+          </div>
+          <div class="bg-[#141722] border border-white/5 rounded-xl p-2.5">
+            <span class="text-[#94A3B8] block">حالة الاستجابة</span>
+            <strong class="text-sm text-emerald-400">ممتازة</strong>
+          </div>
         `;
       }
-      const gen = Math.min(200, 184 + Math.min(14, cores * 2));
-      currentPhone = { ...currentPhone, name: 'فحص الجهاز الذكي', sensi: { ...currentPhone.sensi, general: gen, redDot: gen - 6 } };
-      renderCurrentPhone();
-      if (res) res.textContent = `تم توليد حساسية عامة ${gen} ونقطة حمراء ${gen - 6}.`;
+
+      if (badge) {
+        badge.textContent = tierLabel;
+      }
+
+      const gen = Math.max(175, Math.min(200, 184 + Math.min(12, cores * 2) - (dpr >= 3 ? 2 : 0)));
+      const redDot = Math.max(165, Math.min(200, gen - 6));
+      const scope2x = Math.max(155, Math.min(200, gen - 14));
+      const scope4x = Math.max(145, Math.min(200, gen - 24));
+      const sniper = Math.max(90, Math.min(140, 106));
+      const freeLook = Math.max(115, Math.min(170, 138));
+      const fireBtn = cores >= 8 ? 47 : 50;
+      const dpi = dpr >= 3 ? 520 : 480;
+
+      lastEnginePreset = {
+        name: `فحص الجهاز الذكي (${cores} أنوية • ${dpr}x)`,
+        cpu: `${cores} Cores • ${w}×${h} (${dpr}x DPR)`,
+        sensi: { general: gen, redDot, scope2x, scope4x, sniper, freeLook },
+        fireBtn,
+        dpi
+      };
+
+      if (res) {
+        res.textContent = `تم فحص الجهاز (${tierLabel}): الحساسية العامة المقترحة ${gen} والنقطة الحمراء ${redDot} مع زر ضرب ${fireBtn}%.`;
+      }
+      if (genBox && genSummary) {
+        genBox.classList.remove('hidden');
+        genSummary.textContent = `عام ${gen} • نقطة ${redDot} • 2x ${scope2x} • 4x ${scope4x} • قناصة ${sniper} • حرة ${freeLook} • زر ${fireBtn}% • DPI ${dpi}`;
+      }
+      if (!quiet) showToast('تم فحص الجهاز وتوليد الحساسية');
     }
+
+    function applyEnginePreset() {
+      if (!lastEnginePreset) runSmartEngine(true);
+      if (lastEnginePreset) applyPresetObj(lastEnginePreset);
+    }
+
+    // تحديث جودة العرض حسب كثافة شاشة المستخدم (4K / Retina)
+    (function tuneDisplayQuality() {
+      const dpr = window.devicePixelRatio || 1;
+      const scale = dpr >= 2.5 ? 1.04 : 1;
+      document.documentElement.style.setProperty('--dpi-scale', String(scale));
+      const qBadge = document.getElementById('header-quality-badge');
+      if (qBadge) {
+        qBadge.textContent = dpr >= 2 ? `4K/Retina Ready (${dpr.toFixed(1)}x)` : 'HD Crisp UI';
+      }
+    })();
 
     // تهيئة بطاقات الهواتف الأولية
     const cardsContainer = document.getElementById('phone-cards');
     if (cardsContainer) {
       cardsContainer.innerHTML = PHONES_DB.map((p, i) => `
-        <button data-pid="${p.id}" onclick="selectPhone(PHONES_DB[${i}])" class="phone-pick-btn text-right bg-[#0D0E12] border ${i === 0 ? 'border-[#FF2A54] bg-[#FF2A54]/10' : 'border-white/10'} hover:border-[#FF2A54] rounded-xl p-3 transition">
+        <button data-pid="${p.id}" onclick="selectPhone(${p.id})" class="phone-pick-btn text-right uhd-panel border ${i === 0 ? 'border-[#FF2A54] bg-[#FF2A54]/10' : 'border-white/10'} hover:border-[#FF2A54] rounded-xl p-3 transition">
           <div class="text-xs font-extrabold text-white truncate">${p.name}</div>
-          <div class="text-[11px] text-[#8E94A5] truncate mt-0.5">${p.cpu}</div>
+          <div class="text-[11px] text-[#94A3B8] truncate mt-0.5">${p.cpu}</div>
         </button>
       `).join('');
     }
@@ -470,13 +767,25 @@
     switchSub400('pro', document.querySelector('.sub400-btn'));
   </script>
 
-  <!-- FF PRO SENSI — إضافة التحديث -->
+  <!-- الإضافات: شاشة التحميل، تبويبا فري فاير وتواصل، 200 إعداد، والمساعد الذكي -->
   <script>
   (function () {
-    if (window.__ffAddon) return; window.__ffAddon = 1;
+    if (window.__ffAddon) return;
+    window.__ffAddon = 1;
+
     const $ = id => document.getElementById(id);
-    const LS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d } catch (e) { return d } };
-    const SET = LS('ff_settings', { haptic: true });
+    const nz = s => String(s || '')
+      .toLowerCase()
+      .replace(/[\u064B-\u0652]/g, '')
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي');
+    const escHtml = s => String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
     const LINKS = {
       ch: 'https://whatsapp.com/channel/0029VbD4lmYKQuJFAxU2Lo0d',
       yt: 'https://youtube.com/@hamada2013el?si=WXClnxoRY5mBNpNq',
@@ -484,206 +793,385 @@
       wa: 'https://wa.me/qr/TZGY3Z6VS7HLA1'
     };
     const MSG = 'مرحبا! حمادا اريد الشكوى او اقتراح شيء. 🩵';
-    const nz = s => s.toLowerCase().replace(/[\u064B-\u0652]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
     const six = p => `عام ${p.sensi.general} • نقطة ${p.sensi.redDot} • 2x ${p.sensi.scope2x} • 4x ${p.sensi.scope4x} • قناصة ${p.sensi.sniper} • نظرة حرة ${p.sensi.freeLook} • زر الضرب ${p.fireBtn}%`;
 
     /* 1) شاشة التحميل */
-    const L = document.createElement('div');
-    L.id = 'ff-loader';
-    L.className = 'fixed inset-0 z-[100] bg-[#0D0E12] flex flex-col items-center justify-center gap-5 transition-opacity duration-500';
-    L.innerHTML = `<div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-[#FF2A54] to-[#990F2B] flex items-center justify-center shadow-2xl shadow-[#FF2A54]/40 animate-pulse"><i class="fa-solid fa-crosshairs text-white text-3xl"></i></div>
-    <h1 class="font-num text-2xl font-extrabold text-white tracking-wider">FF PRO <span class="text-[#FF2A54]">SENSI</span></h1>
-    <div class="w-56 h-1.5 bg-[#252836] rounded-full overflow-hidden"><div id="ff-lbar" class="h-full bg-[#FF2A54] rounded-full" style="width:0;transition:width .2s"></div></div>
-    <p id="ff-ltip" class="text-xs text-[#8E94A5] h-4"></p>`;
-    document.body.appendChild(L);
+    const loader = document.createElement('div');
+    loader.id = 'ff-loader';
+    loader.className = 'fixed inset-0 z-[100] bg-[#0B0C10] flex flex-col items-center justify-center gap-5 transition-opacity duration-500';
+    loader.innerHTML = `
+      <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-[#FF2A54] to-[#990F2B] flex items-center justify-center shadow-2xl shadow-[#FF2A54]/40 animate-pulse">
+        <i class="fa-solid fa-crosshairs text-white text-3xl"></i>
+      </div>
+      <h1 class="font-num text-2xl font-extrabold text-white tracking-wider">FF PRO <span class="text-[#FF2A54]">SENSI</span></h1>
+      <div class="w-56 h-1.5 bg-[#222638] rounded-full overflow-hidden">
+        <div id="ff-lbar" class="h-full bg-[#FF2A54] rounded-full" style="width:0;transition:width .2s"></div>
+      </div>
+      <p id="ff-ltip" class="text-xs text-[#94A3B8] h-4"></p>
+    `;
+    document.body.appendChild(loader);
+
     const tips = ['جاري تجهيز الحساسيات...', 'فحص مواصفات جهازك...', 'تحميل 200 إعداد احترافي...', 'جاهز للهيدشوت 🎯'];
     let pr = 0;
     const tm = setInterval(() => {
-      pr = Math.min(100, pr + 4 + Math.random() * 5);
-      $('ff-lbar').style.width = pr + '%';
-      $('ff-ltip').innerText = tips[Math.min(3, Math.floor(pr / 26))];
-      if (pr >= 100) { clearInterval(tm); setTimeout(() => { L.style.opacity = '0'; setTimeout(() => L.remove(), 500) }, 250) }
-    }, 90);
+      pr = Math.min(100, pr + 6 + Math.random() * 6);
+      if ($('ff-lbar')) $('ff-lbar').style.width = pr + '%';
+      if ($('ff-ltip')) $('ff-ltip').innerText = tips[Math.min(3, Math.floor(pr / 26))];
+      if (pr >= 100) {
+        clearInterval(tm);
+        setTimeout(() => {
+          loader.style.opacity = '0';
+          setTimeout(() => loader.remove(), 450);
+        }, 180);
+      }
+    }, 70);
 
     /* 2) تبويبان جديدان: فري فاير + تواصل */
-    const CARD = 'bg-[#161821] border border-white/10 rounded-2xl p-4 space-y-3';
-    const SEL = 'w-full bg-[#0D0E12] border border-white/10 rounded-xl p-2.5 text-sm text-white outline-none focus:border-[#FF2A54]';
-    const NB = 'nav-item flex-1 min-w-[68px] flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[#8E94A5] hover:text-white transition';
+    const NB = 'nav-item flex-1 min-w-[68px] flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[#94A3B8] hover:text-white border border-transparent transition';
     const navBtn = (t, i, l) => `<button onclick="switchTab('${t}', this)" data-tab="${t}" class="${NB}"><i class="fa-solid ${i} text-base mb-1"></i><span class="text-[11px] font-bold">${l}</span></button>`;
-    document.querySelector('nav > div').insertAdjacentHTML('beforeend', navBtn('ffconnect', 'fa-gamepad', 'فري فاير') + navBtn('contact', 'fa-address-book', 'تواصل'));
+    document.querySelector('#bottom-nav > div').insertAdjacentHTML('beforeend', navBtn('ffconnect', 'fa-gamepad', 'فري فاير') + navBtn('contact', 'fa-address-book', 'تواصل'));
 
-    const lk = (h, i, c, l, s) => `<a href="${h}" target="_blank" rel="noopener" class="flex items-center gap-3 bg-[#0D0E12] border border-white/10 rounded-xl p-3 hover:bg-[#1D202C] transition"><span class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-xl ${c}"><i class="${i}"></i></span><div class="min-w-0"><div class="text-sm font-extrabold text-white">${l}</div><div class="text-[11px] text-[#8E94A5] truncate">${s}</div></div></a>`;
-
-    document.querySelector('main').insertAdjacentHTML('beforeend', `
-    <section id="tab-ffconnect" class="tab-section hidden tab-content-anim space-y-4">
-      <div class="${CARD}">
-        <h2 class="text-lg font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-gamepad text-[#FF2A54]"></i>ربط التطبيق بفري فاير</h2>
-        <p class="text-xs text-[#8E94A5]">الحساسية المعروضة الآن: <strong id="ff-phone" class="text-[#FFB800]"></strong>. اضغط الزر لنسخ الأرقام ثم تُفتح اللعبة لتضعها في الإعدادات.</p>
-        <div id="ff-now" class="grid grid-cols-3 gap-2 text-center"></div>
-        <select id="ff-ver" class="${SEL}"><option value="com.dts.freefireth">Free Fire</option><option value="com.dts.freefiremax">Free Fire MAX</option></select>
-        <button onclick="ffOpen(true)" class="w-full bg-[#FF2A54] hover:bg-[#e02046] text-white text-sm font-bold py-2.5 rounded-xl transition">نسخ الأرقام وفتح فري فاير</button>
-        <button onclick="ffOpen(false)" class="w-full bg-[#0D0E12] border border-white/10 text-white text-sm font-bold py-2.5 rounded-xl">فتح اللعبة فقط</button>
-        <ol class="text-xs text-[#8E94A5] space-y-1.5 list-decimal pr-4 leading-relaxed">
-          <li>داخل اللعبة: الإعدادات ⚙️ ثم تبويب «الحساسية».</li>
-          <li>أدخل الأرقام بالترتيب: عام، نقطة حمراء، 2x، 4x، قناصة، نظرة حرة.</li>
-          <li>حجم زر الضرب من «تخصيص الواجهة (Custom HUD)».</li>
-          <li>جرّبها في وضع التدريب ثم عدّل ±5 حسب يدك.</li>
-        </ol>
-      </div>
-      <div class="${CARD}">
-        <h3 class="text-sm font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-gear text-[#FFB800]"></i>إعدادات التطبيق</h3>
-        <label class="flex items-center justify-between text-xs text-white"><span>اهتزاز عند النسخ</span><input type="checkbox" id="st-hap" onchange="ffHap(this.checked)" class="w-5 h-5 accent-[#FF2A54]"></label>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="ffExport()" class="bg-[#0D0E12] border border-white/10 text-white text-xs font-bold py-2.5 rounded-xl">نسخ المفضلة</button>
-          <button onclick="ffReset()" class="bg-[#0D0E12] border border-red-500/40 text-red-400 text-xs font-bold py-2.5 rounded-xl">مسح بياناتي</button>
+    const lk = (h, i, c, l, s) => `
+      <a href="${h}" target="_blank" rel="noopener" class="flex items-center gap-3 uhd-panel rounded-xl p-3 hover:bg-[#1B1F2E] transition">
+        <span class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-xl ${c}"><i class="${i}"></i></span>
+        <div class="min-w-0">
+          <div class="text-sm font-extrabold text-white">${l}</div>
+          <div class="text-[11px] text-[#94A3B8] truncate">${s}</div>
         </div>
-      </div>
-    </section>
-    <section id="tab-contact" class="tab-section hidden tab-content-anim space-y-4">
-      <div class="${CARD}">
-        <h2 class="text-lg font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-address-book text-[#FFB800]"></i>تواصل معنا</h2>
-        <p class="text-xs text-[#8E94A5]">كل قنوات حمادا في مكان واحد.</p>
-        ${lk(LINKS.ch, 'fa-brands fa-whatsapp', 'text-emerald-400', 'قناة واتساب', 'الحساسيات والتحديثات الجديدة')}
-        ${lk(LINKS.yt, 'fa-brands fa-youtube', 'text-red-500', 'يوتيوب', '@hamada2013el')}
-        ${lk(LINKS.tt, 'fa-brands fa-tiktok', 'text-white', 'تيك توك', '@hamada2013el')}
-        ${lk(LINKS.wa, 'fa-brands fa-whatsapp', 'text-[#FFB800]', 'راسل حمادا مباشرة', 'واتساب')}
-      </div>
-      <div class="${CARD}">
-        <h3 class="text-sm font-extrabold text-white">شكوى أو اقتراح</h3>
-        <select id="ct-type" class="${SEL}"><option>شكوى</option><option>اقتراح</option></select>
-        <textarea id="ct-text" rows="3" placeholder="اكتب التفاصيل (اختياري)..." class="${SEL}"></textarea>
-        <p class="text-[11px] text-[#8E94A5] bg-[#0D0E12] rounded-xl p-2.5">الرسالة الجاهزة: ${MSG}</p>
-        <button onclick="sendWA()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-[#0D0E12] text-sm font-extrabold py-2.5 rounded-xl transition"><i class="fa-brands fa-whatsapp"></i> إرسال عبر واتساب</button>
-      </div>
-    </section>`);
-    $('st-hap').checked = !!SET.haptic;
+      </a>
+    `;
 
-    const ffNow = () => {
+    document.querySelector('#main-content').insertAdjacentHTML('beforeend', `
+      <section id="tab-ffconnect" class="tab-section hidden tab-content-anim space-y-4">
+        <div class="uhd-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <h2 class="text-lg font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-gamepad text-[#FF2A54]"></i>ربط التطبيق بفري فاير</h2>
+          <p class="text-xs text-[#94A3B8]">الحساسية المعروضة الآن: <strong id="ff-phone" class="text-[#FFB800]"></strong>. اضغط الزر لنسخ الأرقام ثم تُفتح اللعبة لتضعها في الإعدادات.</p>
+          <div id="ff-now" class="grid grid-cols-3 gap-2 text-center"></div>
+          <select id="ff-ver" class="w-full uhd-panel rounded-xl p-2.5 text-sm text-white outline-none focus:border-[#FF2A54]">
+            <option value="com.dts.freefireth">Free Fire</option>
+            <option value="com.dts.freefiremax">Free Fire MAX</option>
+          </select>
+          <button onclick="ffOpen(true)" class="w-full bg-[#FF2A54] hover:bg-[#e02046] text-white text-sm font-bold py-2.5 rounded-xl transition">نسخ الأرقام وفتح فري فاير</button>
+          <button onclick="ffOpen(false)" class="w-full uhd-panel hover:bg-[#1B1F2E] text-white text-sm font-bold py-2.5 rounded-xl transition">فتح اللعبة فقط</button>
+          <ol class="text-xs text-[#94A3B8] space-y-1.5 list-decimal pr-4 leading-relaxed">
+            <li>داخل اللعبة: الإعدادات ⚙️ ثم تبويب «الحساسية».</li>
+            <li>أدخل الأرقام بالترتيب: عام، نقطة حمراء، 2x، 4x، قناصة، نظرة حرة.</li>
+            <li>حجم زر الضرب من «تخصيص الواجهة (Custom HUD)».</li>
+            <li>جرّبها في وضع التدريب ثم عدّل ±5 حسب يدك.</li>
+          </ol>
+        </div>
+        <div class="uhd-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-gear text-[#FFB800]"></i>إعدادات التطبيق</h3>
+          <label class="flex items-center justify-between text-xs text-white cursor-pointer">
+            <span>اهتزاز عند النسخ</span>
+            <input type="checkbox" id="st-hap" onchange="ffHap(this.checked)" class="w-5 h-5 accent-[#FF2A54]" />
+          </label>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="ffExport()" class="uhd-panel hover:bg-[#1B1F2E] text-white text-xs font-bold py-2.5 rounded-xl transition">نسخ المفضلة</button>
+            <button onclick="ffReset()" class="uhd-panel hover:bg-red-500/10 border-red-500/40 text-red-400 text-xs font-bold py-2.5 rounded-xl transition">مسح بياناتي</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-contact" class="tab-section hidden tab-content-anim space-y-4">
+        <div class="uhd-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <h2 class="text-lg font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-address-book text-[#FFB800]"></i>تواصل معنا</h2>
+          <p class="text-xs text-[#94A3B8]">كل قنوات حمادا في مكان واحد.</p>
+          ${lk(LINKS.ch, 'fa-brands fa-whatsapp', 'text-emerald-400', 'قناة واتساب', 'الحساسيات والتحديثات الجديدة')}
+          ${lk(LINKS.yt, 'fa-brands fa-youtube', 'text-red-500', 'يوتيوب', '@hamada2013el')}
+          ${lk(LINKS.tt, 'fa-brands fa-tiktok', 'text-white', 'تيك توك', '@hamada2013el')}
+          ${lk(LINKS.wa, 'fa-brands fa-whatsapp', 'text-[#FFB800]', 'راسل حمادا مباشرة', 'واتساب')}
+        </div>
+        <div class="uhd-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm font-extrabold text-white">شكوى أو اقتراح</h3>
+          <select id="ct-type" class="w-full uhd-panel rounded-xl p-2.5 text-sm text-white outline-none focus:border-[#FF2A54]">
+            <option>شكوى</option>
+            <option>اقتراح</option>
+          </select>
+          <textarea id="ct-text" rows="3" placeholder="اكتب التفاصيل (اختياري)..." class="w-full uhd-panel rounded-xl p-2.5 text-sm text-white outline-none focus:border-[#FF2A54]"></textarea>
+          <p class="text-[11px] text-[#94A3B8] uhd-panel rounded-xl p-2.5">الرسالة الجاهزة: ${MSG}</p>
+          <button onclick="sendWA()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-[#0B0C10] text-sm font-extrabold py-2.5 rounded-xl transition">
+            <i class="fa-brands fa-whatsapp"></i> إرسال عبر واتساب
+          </button>
+        </div>
+      </section>
+    `);
+
+    if ($('st-hap')) $('st-hap').checked = !!APP_SET.haptic;
+
+    window.renderFFConnect = () => {
       const s = currentPhone.sensi;
-      $('ff-phone').innerText = currentPhone.name;
-      $('ff-now').innerHTML = [['عام', s.general], ['نقطة', s.redDot], ['2x', s.scope2x], ['4x', s.scope4x], ['قناصة', s.sniper], ['نظرة حرة', s.freeLook]]
-        .map(x => `<div class="bg-[#0D0E12] rounded-xl p-2"><span class="text-[10px] text-[#8E94A5] block">${x[0]}</span><strong class="font-num text-lg text-white">${x[1]}</strong></div>`).join('');
+      if ($('ff-phone')) $('ff-phone').innerText = currentPhone.name;
+      if ($('ff-now')) {
+        $('ff-now').innerHTML = [
+          ['عام', s.general],
+          ['نقطة', s.redDot],
+          ['2x', s.scope2x],
+          ['4x', s.scope4x],
+          ['قناصة', s.sniper],
+          ['نظرة حرة', s.freeLook]
+        ].map(x => `
+          <div class="uhd-panel rounded-xl p-2">
+            <span class="text-[10px] text-[#94A3B8] block">${x[0]}</span>
+            <strong class="font-num text-lg text-white">${x[1]}</strong>
+          </div>
+        `).join('');
+      }
     };
+
     window.ffOpen = c => {
       if (c) copyAllSensitivity();
-      const p = $('ff-ver').value, pl = 'https://play.google.com/store/apps/details?id=' + p;
+      const p = $('ff-ver').value;
+      const pl = 'https://play.google.com/store/apps/details?id=' + p;
       setTimeout(() => {
-        if (/Android/i.test(navigator.userAgent)) location.href = `intent://#Intent;package=${p};S.browser_fallback_url=${encodeURIComponent(pl)};end`;
-        else showToast('افتح فري فاير يدوياً من هاتفك');
-      }, c ? 600 : 0);
+        if (/Android/i.test(navigator.userAgent)) {
+          location.href = `intent://#Intent;package=${p};S.browser_fallback_url=${encodeURIComponent(pl)};end`;
+        } else {
+          showToast('افتح فري فاير يدوياً من هاتفك');
+        }
+      }, c ? 500 : 0);
     };
-    window.ffHap = v => { SET.haptic = v; localStorage.setItem('ff_settings', JSON.stringify(SET)) };
-    window.ffExport = () => copyTextValue(favorites.length ? favorites.map(f => `${f.name}: ${Object.values(f.sensi).join('/')}`).join('\n') : 'لا توجد مفضلة', 'المفضلة');
+
+    window.ffHap = v => {
+      APP_SET.haptic = !!v;
+      localStorage.setItem('ff_settings', JSON.stringify(APP_SET));
+    };
+
+    window.ffExport = () => {
+      copyTextValue(
+        favorites.length
+          ? favorites.map(f => `${f.name}: ${Object.values(f.sensi).join('/')}`).join('\n')
+          : 'لا توجد مفضلة',
+        'المفضلة'
+      );
+    };
+
     window.ffReset = () => {
       $('ff-dialog-title').textContent = 'مسح البيانات';
       $('ff-dialog-msg').textContent = 'مسح المفضلة والملف الشخصي والإعدادات؟';
-      $('ff-dialog-ok').onclick = () => { closeModal('ff-dialog'); localStorage.clear(); location.reload(); };
+      $('ff-dialog-ok').onclick = () => {
+        closeModal('ff-dialog');
+        localStorage.clear();
+        location.reload();
+      };
       openModal('ff-dialog');
     };
+
     window.sendWA = () => {
-      const x = $('ct-text').value.trim(), m = MSG + '\n\nالنوع: ' + $('ct-type').value + (x ? '\n' + x : '');
+      const x = $('ct-text').value.trim();
+      const m = MSG + '\n\nالنوع: ' + $('ct-type').value + (x ? '\n' + x : '');
       copyTextValue(m, 'الرسالة');
-      setTimeout(() => { location.href = LINKS.wa + '?text=' + encodeURIComponent(m) }, 500);
+      setTimeout(() => {
+        window.open(LINKS.wa + '?text=' + encodeURIComponent(m), '_blank', 'noopener');
+      }, 450);
     };
 
-    /* 3) ربط الدوال الأصلية: تحديث تبويب فري فاير، اهتزاز، مشاركة حقيقية، حفظ اللهجة */
-    const _st = window.switchTab;
-    window.switchTab = (t, b) => { _st(t, b); if (t === 'ffconnect') ffNow() };
-    const _cp = window.copyTextValue;
-    window.copyTextValue = (v, l) => { _cp(v, l); if (SET.haptic && navigator.vibrate) navigator.vibrate(30) };
-    const _sh = window.shareCurrentSensitivity;
-    window.shareCurrentSensitivity = () => {
-      if (navigator.share) navigator.share({ title: 'FF PRO SENSI', text: `🔥 حساسيات ${currentPhone.name}\n${six(currentPhone)}` }).catch(() => {});
-      else _sh();
-    };
-    const _cd = window.changeDialect;
-    window.changeDialect = l => { localStorage.setItem('ff_dialect', l); _cd(l) };
-    const sd = localStorage.getItem('ff_dialect');
-    if (sd && sd !== 'ar' && DIALECTS[sd]) {
-      const t = window.showToast; window.showToast = () => {};
-      $('dialect-select').value = sd; _cd(sd); window.showToast = t;
-    }
-
-    /* 4) 200 إعداد جاهز (10 أسلحة × 4 فئات × 5 معدلات شاشة) */
-    const ST = [['M1887 شوتغن', 199, 193, 180, 170, 100, 145, 44], ['Desert Eagle', 196, 190, 178, 168, 98, 140, 42], ['MP40 رش', 192, 187, 182, 173, 104, 135, 51], ['UMP ثبات', 190, 185, 180, 171, 105, 134, 50], ['AK / M4 هجوم', 188, 183, 176, 167, 106, 132, 48], ['Woodpecker / AC80', 189, 184, 175, 166, 110, 130, 46], ['AWM قناص', 186, 178, 168, 160, 125, 128, 45], ['SPAS سريع', 198, 192, 181, 171, 100, 146, 44], ['Clash Squad', 193, 186, 177, 167, 106, 136, 47], ['Rush قريب', 197, 191, 183, 173, 102, 142, 49]];
-    const TI = [['اقتصادي', 4, 4, 440], ['متوسط', 2, 2, 490], ['قوي', 0, 0, 530], ['ألعاب', -3, -2, 570]];
-    const HZ = [[60, 3], [90, 1], [120, 0], [144, -2], [165, -3]];
+    /* 3) 200 إعداد جاهز (10 أسلحة × 4 فئات × 5 معدلات شاشة) */
+    const ST = [
+      ['M1887 شوتغن', 199, 193, 180, 170, 100, 145, 44],
+      ['Desert Eagle', 196, 190, 178, 168, 98, 140, 42],
+      ['MP40 رش', 192, 187, 182, 173, 104, 135, 51],
+      ['UMP ثبات', 190, 185, 180, 171, 105, 134, 50],
+      ['AK / M4 هجوم', 188, 183, 176, 167, 106, 132, 48],
+      ['Woodpecker / AC80', 189, 184, 175, 166, 110, 130, 46],
+      ['AWM قناص', 186, 178, 168, 160, 125, 128, 45],
+      ['SPAS سريع', 198, 192, 181, 171, 100, 146, 44],
+      ['Clash Squad', 193, 186, 177, 167, 106, 136, 47],
+      ['Rush قريب', 197, 191, 183, 173, 102, 142, 49]
+    ];
+    const TI = [
+      ['اقتصادي', 4, 4, 440],
+      ['متوسط', 2, 2, 490],
+      ['قوي', 0, 0, 530],
+      ['ألعاب', -3, -2, 570]
+    ];
+    const HZ = [
+      [60, 3],
+      [90, 1],
+      [120, 0],
+      [144, -2],
+      [165, -3]
+    ];
     const OPT = [];
+
     ST.forEach(s => TI.forEach(t => HZ.forEach(h => {
       const c = v => Math.max(60, Math.min(200, v + t[1] + h[1]));
-      OPT.push({ name: `${s[0]} • ${t[0]} • ${h[0]}Hz`, tag: s[0], desc: s[0], sensi: { general: c(s[1]), redDot: c(s[2]), scope2x: c(s[3]), scope4x: c(s[4]), sniper: c(s[5]), freeLook: c(s[6]) }, fireBtn: s[7] + t[2], dpi: t[3] });
+      OPT.push({
+        name: `${s[0]} • ${t[0]} • ${h[0]}Hz`,
+        tag: s[0],
+        desc: s[0],
+        sensi: {
+          general: c(s[1]),
+          redDot: c(s[2]),
+          scope2x: c(s[3]),
+          scope4x: c(s[4]),
+          sniper: c(s[5]),
+          freeLook: c(s[6])
+        },
+        fireBtn: s[7] + t[2],
+        dpi: t[3]
+      });
     })));
-    const row = (o, i) => `<button onclick="ffApply(${i})" class="w-full text-right bg-[#0D0E12] border border-white/5 hover:border-[#FF2A54] rounded-xl p-3 flex items-center justify-between gap-2"><div><div class="text-xs font-extrabold text-white">${o.name}</div><div class="text-[11px] text-[#8E94A5] font-num">${o.sensi.general} / ${o.sensi.redDot} / ${o.sensi.scope2x} / ${o.sensi.scope4x} • زر ${o.fireBtn}%</div></div><span class="text-[10px] bg-[#FFB800]/15 text-[#FFB800] px-2 py-0.5 rounded-md font-bold shrink-0">عرض</span></button>`;
+
+    const row = (o, i) => `
+      <button onclick="ffApply(${i})" class="w-full text-right uhd-panel border border-white/5 hover:border-[#FF2A54] rounded-xl p-3 flex items-center justify-between gap-2 transition">
+        <div>
+          <div class="text-xs font-extrabold text-white">${o.name}</div>
+          <div class="text-[11px] text-[#94A3B8] font-num">${o.sensi.general} / ${o.sensi.redDot} / ${o.sensi.scope2x} / ${o.sensi.scope4x} • زر ${o.fireBtn}%</div>
+        </div>
+        <span class="text-[10px] bg-[#FFB800]/15 text-[#FFB800] px-2.5 py-1 rounded-md font-bold shrink-0">تطبيق</span>
+      </button>
+    `;
+
     window.ffApply = i => applyPresetObj(OPT[i]);
     window.ffFilter = () => {
-      const q = nz($('o2-q').value), s = $('o2-s').value;
-      $('o2-list').innerHTML = OPT.map((o, i) => [o, i]).filter(x => (!q || nz(x[0].name).includes(q)) && (!s || x[0].tag === s)).map(x => row(x[0], x[1])).join('') || '<p class="text-xs text-[#8E94A5] text-center py-4">لا توجد نتائج</p>';
+      const q = nz($('o2-q') ? $('o2-q').value : '');
+      const s = $('o2-s') ? $('o2-s').value : '';
+      if (!$('o2-list')) return;
+      const list = OPT
+        .map((o, i) => [o, i])
+        .filter(x => (!q || nz(x[0].name).includes(q)) && (!s || x[0].tag === s));
+      $('o2-list').innerHTML = list.map(x => row(x[0], x[1])).join('') || '<p class="text-xs text-[#94A3B8] text-center py-4">لا توجد نتائج</p>';
     };
-    const _sw = window.switchSub400;
-    window.switchSub400 = (k, b) => {
-      _sw(k, b);
-      if (k !== 'gen200') return;
-      $('sub400-content').innerHTML = `<div class="flex gap-2"><input id="o2-q" oninput="ffFilter()" placeholder="ابحث: قوي، 120Hz، M1887..." class="flex-1 min-w-0 bg-[#0D0E12] border border-white/10 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-[#FF2A54]"><select id="o2-s" onchange="ffFilter()" class="bg-[#0D0E12] border border-white/10 rounded-xl px-2 text-xs text-white"><option value="">كل الأسلحة</option>${ST.map(s => `<option>${s[0]}</option>`).join('')}</select></div><div id="o2-list" class="space-y-2 max-h-[420px] overflow-y-auto"></div>`;
+
+    window.renderGen200 = () => {
+      if (!$('sub400-content')) return;
+      $('sub400-content').innerHTML = `
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="o2-q" oninput="ffFilter()" placeholder="ابحث: قوي، 120Hz، M1887..." class="flex-1 min-w-0 uhd-panel rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-[#FF2A54]" />
+          <select id="o2-s" onchange="ffFilter()" class="uhd-panel rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-[#FF2A54]">
+            <option value="">كل الأسلحة</option>
+            ${ST.map(s => `<option value="${s[0]}">${s[0]}</option>`).join('')}
+          </select>
+        </div>
+        <div id="o2-list" class="space-y-2 max-h-[420px] overflow-y-auto pr-0.5"></div>
+      `;
       ffFilter();
     };
-    const sr = document.querySelector('.sub400-btn');
-    if (sr) sr.parentElement.insertAdjacentHTML('beforeend', `<button onclick="switchSub400('gen200', this)" class="sub400-btn bg-[#0D0E12] text-[#8E94A5] hover:text-white text-xs font-bold px-3.5 py-2 rounded-xl border border-white/5 shrink-0">⚡ 200 إعداد جاهز</button>`);
 
-    /* 5) المساعد الذكي (يعمل أوفلاين بقواعد جاهزة) */
+    /* 4) المساعد الذكي */
     const go = (t, l) => `<button onclick="aiGo('${t}')" class="mt-2 block bg-[#FF2A54] text-white font-bold px-3 py-1.5 rounded-lg">${l}</button>`;
     const KB = [
       [['مرحبا', 'هلا', 'سلام', 'اهلا', 'صباح', 'مساء'], () => 'أهلاً بك! اسألني عن الحساسية أو اللاج أو السخونة أو الهيدشوت أو الـ DPI.'],
       [['يرتفع', 'فوق', 'يلتصق', 'صدر', 'ينزل'], () => 'يتجاوز الرأس؟ قلّل «العام» 5–8 أو كبّر زر الضرب 3%. يلتصق بالصدر؟ ارفع «العام» و«النقطة الحمراء» وانزع واقي الشاشة السميك.'],
       [['هيدشوت', 'راس', 'سحب', 'drag', 'وان شوت', 'اون شوت'], () => 'ضع المؤشر عند صدر الخصم، اسحب زر الضرب للأعلى بسرعة، وارفع إصبعك فور خروج الطلقة.'],
-      [['لاج', 'تقطيع', 'فريم', 'fps', 'جرافيكس', 'بطيء', 'تهنيج', 'هنج'], () => 'للاج: الجرافيكس «ناعم/قياسي»، الإطارات «عالي»، أوقف الظلال، أغلق تطبيقات الخلفية، واترك 3GB فارغة.' + go('graphics', 'فتح الجرافيكس')],
+      [['لاج', 'تقطيع', 'فريم', 'fps', 'جرافيكس', 'بطيء', 'تهنيج', 'هنج'], () => 'للاج: الجرافيكس «ناعم/قياسي»، الإطارات «عالي»، أوقف الظلال، أغلق تطبيقات الخلفية، واترك مساحة فارغة.' + go('graphics', 'فتح الجرافيكس')],
       [['سخونه', 'حراره', 'بطاريه', 'يسخن', 'تسخين'], () => 'للحرارة: خفّض الإطارات للمتوسط، قلّل السطوع، أزل الغطاء أثناء اللعب، ولا تلعب أثناء الشحن.'],
       [['dpi', 'دي بي اي', 'كثافه'], () => 'لا تتجاوز 600 dp، وسجّل قيمتك الحالية لتعيدها عند أي مشكلة.' + go('tools', 'حاسبة DPI')],
       [['قناص', 'awm', 'سنايبر', 'm82'], () => `للقناصة جرّب ${currentPhone.sensi.sniper}، وإن كان الإيم سريعاً اخفضه 5.`],
       [['اصابع', 'hud', 'واجهه', 'زر'], () => `حجم زر الضرب المقترح لجهازك: ${currentPhone.fireBtn}%. جرّب 3 أصابع للتبديل السريع و4 للقناصة.`],
       [['فري فاير', 'لعبه', 'افتح', 'ربط'], () => 'من صفحة الربط تنسخ الأرقام وتفتح اللعبة.' + go('ffconnect', 'ربط فري فاير')],
       [['تواصل', 'شكوي', 'اقتراح', 'مشكله', 'واتس', 'يوتيوب', 'تيك'], () => 'للشكوى أو الاقتراح راسل حمادا من صفحة التواصل، والرسالة جاهزة.' + go('contact', 'تواصل معنا')],
-      [['حساسي', 'sensi', 'ارقام', 'اعدادات'], () => `حساسية «${currentPhone.name}»:<br>${six(currentPhone)}${go('phones', 'عرض الأشرطة')}`]
+      [['حساسي', 'sensi', 'ارقام', 'اعدادات'], () => `حساسية «${escHtml(currentPhone.name)}»:<br>${escHtml(six(currentPhone))}${go('phones', 'عرض الأشرطة')}`]
     ];
-    const chips = ['حساسيتي', 'لاج وفريمات', 'سخونة الجهاز', 'هيدشوت', 'تواصل'].map(c => `<button onclick="aiAsk('${c}')" class="shrink-0 bg-[#0D0E12] border border-white/10 text-[#FFB800] font-bold px-3 py-1.5 rounded-full">${c}</button>`).join('');
+
+    const chips = ['حساسيتي', 'لاج وفريمات', 'سخونة الجهاز', 'هيدشوت', 'تواصل']
+      .map(c => `<button onclick="aiAsk('${c}')" class="shrink-0 uhd-panel text-[#FFB800] font-bold px-3 py-1.5 rounded-full hover:border-[#FFB800]/50 transition">${c}</button>`)
+      .join('');
+
     document.body.insertAdjacentHTML('beforeend', `
-    <button onclick="openAI()" aria-label="المساعد الذكي" class="fixed bottom-24 left-4 z-40 w-14 h-14 rounded-full bg-gradient-to-br from-[#FFB800] to-[#FF2A54] text-white text-xl shadow-xl shadow-[#FF2A54]/40 active:scale-95 transition"><i class="fa-solid fa-robot"></i></button>
-    <div id="ai-modal" class="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm hidden items-end justify-center">
-      <div class="bg-[#161821] border border-white/15 rounded-t-3xl w-full max-w-md h-[78vh] flex flex-col">
-        <div class="flex items-center justify-between p-4 border-b border-white/10"><h3 class="text-sm font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-robot text-[#FFB800]"></i>مساعد FF PRO الذكي</h3><button onclick="closeModal('ai-modal')" class="text-[#8E94A5] hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button></div>
-        <div id="ai-log" class="flex-1 overflow-y-auto p-3 flex flex-col gap-2 text-xs"></div>
-        <div class="flex gap-1.5 overflow-x-auto no-scrollbar px-3 pb-2 text-xs">${chips}</div>
-        <div class="p-3 border-t border-white/10 flex gap-2"><input id="ai-in" onkeydown="if(event.key==='Enter')aiAsk()" placeholder="اسألني عن الحساسية..." class="flex-1 min-w-0 bg-[#0D0E12] border border-white/10 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-[#FF2A54]"><button onclick="aiAsk()" class="bg-[#FF2A54] text-white px-4 rounded-xl"><i class="fa-solid fa-paper-plane"></i></button></div>
+      <button onclick="openAI()" aria-label="المساعد الذكي" class="fixed bottom-24 left-4 z-40 w-14 h-14 rounded-full bg-gradient-to-br from-[#FFB800] to-[#FF2A54] text-white text-xl shadow-xl shadow-[#FF2A54]/40 active:scale-95 transition">
+        <i class="fa-solid fa-robot"></i>
+      </button>
+      <div id="ai-modal" class="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm hidden items-end justify-center">
+        <div class="uhd-card rounded-t-3xl w-full max-w-md h-[78vh] flex flex-col">
+          <div class="flex items-center justify-between p-4 border-b border-white/10">
+            <h3 class="text-sm font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-robot text-[#FFB800]"></i>مساعد FF PRO الذكي</h3>
+            <button onclick="closeModal('ai-modal')" class="text-[#94A3B8] hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+          </div>
+          <div id="ai-log" class="flex-1 overflow-y-auto p-3 flex flex-col gap-2 text-xs"></div>
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar px-3 pb-2 text-xs">${chips}</div>
+          <div class="p-3 border-t border-white/10 flex gap-2">
+            <input id="ai-in" onkeydown="if(event.key==='Enter')aiAsk()" placeholder="اسألني عن الحساسية..." class="flex-1 min-w-0 uhd-panel rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-[#FF2A54]" />
+            <button onclick="aiAsk()" class="bg-[#FF2A54] text-white px-4 rounded-xl"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
       </div>
-    </div>`);
+    `);
+
     const bub = (h, u) => {
       const d = document.createElement('div');
-      d.className = 'max-w-[85%] px-3 py-2 rounded-2xl leading-relaxed ' + (u ? 'self-start bg-[#FF2A54] text-white' : 'self-end bg-[#0D0E12] border border-white/10 text-gray-200');
-      d.innerHTML = h; $('ai-log').appendChild(d); $('ai-log').scrollTop = $('ai-log').scrollHeight;
+      d.className = 'max-w-[85%] px-3 py-2 rounded-2xl leading-relaxed ' + (u ? 'self-start bg-[#FF2A54] text-white' : 'self-end uhd-panel text-gray-200');
+      d.innerHTML = h;
+      $('ai-log').appendChild(d);
+      $('ai-log').scrollTop = $('ai-log').scrollHeight;
     };
+
     window.aiAsk = t => {
-      t = (t || $('ai-in').value).trim(); if (!t) return;
-      $('ai-in').value = '';
-      bub(t.replace(/</g, '&lt;'), 1);
-      const q = nz(t), k = KB.find(x => x[0].some(w => q.includes(w)));
-      setTimeout(() => bub(k ? k[1]() : 'لم أفهم تماماً 🤔 جرّب: حساسيتي، لاج، سخونة، هيدشوت، DPI أو تواصل.'), 350);
+      const raw = typeof t === 'string' ? t : ($('ai-in') ? $('ai-in').value : '');
+      const clean = raw.trim();
+      if (!clean) return;
+      if ($('ai-in')) $('ai-in').value = '';
+      bub(escHtml(clean), 1);
+      const q = nz(clean);
+      const k = KB.find(x => x[0].some(w => q.includes(w)));
+      setTimeout(() => {
+        bub(k ? k[1]() : 'لم أفهم تماماً 🤔 جرّب: حساسيتي، لاج، سخونة، هيدشوت، DPI أو تواصل.', 0);
+      }, 250);
     };
-    window.openAI = () => { openModal('ai-modal'); if (!$('ai-log').children.length) bub('أهلاً! أنا مساعد FF PRO 🤖 اسألني عن الحساسية أو اللاج أو الهيدشوت.') };
-    window.aiGo = t => { closeModal('ai-modal'); switchTab(t) };
+
+    window.openAI = () => {
+      openModal('ai-modal');
+      if ($('ai-log') && !$('ai-log').children.length) {
+        bub('أهلاً! أنا مساعد FF PRO 🤖 اسألني عن الحساسية أو اللاج أو الهيدشوت.', 0);
+      }
+    };
+
+    window.aiGo = t => {
+      closeModal('ai-modal');
+      switchTab(t);
+    };
   })();
   </script>
 
-  <!-- FF PRO SENSI v2.1 — يحوّل التطبيق إلى موقع متكامل -->
+  <!-- الرئيسية، الأدلة، البحث الشامل، التذييل، والتنقل -->
   <script>
   (function () {
-    if (window.__ffSite) return; window.__ffSite = 1;
+    if (window.__ffSite) return;
+    window.__ffSite = 1;
+
     const $ = id => document.getElementById(id);
-    const nz = s => s.toLowerCase().replace(/[\u064B-\u0652]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
-    const U = { ch: 'https://whatsapp.com/channel/0029VbD4lmYKQuJFAxU2Lo0d', yt: 'https://youtube.com/@hamada2013el?si=WXClnxoRY5mBNpNq', tt: 'https://www.tiktok.com/@hamada2013el', wa: 'https://wa.me/qr/TZGY3Z6VS7HLA1' };
-    const C = 'bg-[#161821] border border-white/10 rounded-2xl p-4';
+    const nz = s => String(s || '')
+      .toLowerCase()
+      .replace(/[\u064B-\u0652]/g, '')
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي');
+
+    const U = {
+      ch: 'https://whatsapp.com/channel/0029VbD4lmYKQuJFAxU2Lo0d',
+      yt: 'https://youtube.com/@hamada2013el?si=WXClnxoRY5mBNpNq',
+      tt: 'https://www.tiktok.com/@hamada2013el',
+      wa: 'https://wa.me/qr/TZGY3Z6VS7HLA1'
+    };
+
     const B1 = 'bg-[#FF2A54] hover:bg-[#e02046] text-white text-sm font-bold px-5 py-2.5 rounded-xl transition';
-    const B2 = 'bg-white/5 hover:bg-white/10 border border-white/10 text-white text-sm font-bold px-5 py-2.5 rounded-xl transition';
-    const TABS = [['home', 'الرئيسية'], ['phones', 'الهواتف'], ['engine', 'المحرك'], ['options400', '400 خيار'], ['training', 'التدريب'], ['graphics', 'الجرافيكس'], ['tools', 'الأدوات'], ['guides', 'الأدلة'], ['ffconnect', 'فري فاير'], ['contact', 'تواصل'], ['safety', 'الأمان']];
-    const F = [['fa-mobile-screen', 'حساسية لكل هاتف', 'اختر جهازك واحصل على 6 أرقام جاهزة', 'phones'], ['fa-microchip', 'فحص ذكي للجهاز', 'يقرأ شاشتك ومعالجك ويولّد توليفة مخصصة', 'engine'], ['fa-layer-group', '200 إعداد جاهز', 'حسب السلاح والفئة ومعدل الشاشة', 'options400'], ['fa-gauge-high', 'جرافيكس وفريمات', 'إعدادات تقلل اللاج والسخونة', 'graphics'], ['fa-bullseye', 'تدريب وأدوات', 'اختبار اللمس والبنق وحاسبة DPI', 'training'], ['fa-gamepad', 'ربط بفري فاير', 'انسخ الأرقام وافتح اللعبة بضغطة', 'ffconnect']];
+    const B2 = 'uhd-panel hover:bg-[#1B1F2E] text-white text-sm font-bold px-5 py-2.5 rounded-xl transition';
+
+    const TABS = [
+      ['home', 'الرئيسية'],
+      ['phones', 'الهواتف'],
+      ['engine', 'المحرك'],
+      ['options400', '400 خيار'],
+      ['training', 'التدريب'],
+      ['graphics', 'الجرافيكس'],
+      ['tools', 'الأدوات'],
+      ['guides', 'الأدلة'],
+      ['ffconnect', 'فري فاير'],
+      ['contact', 'تواصل'],
+      ['safety', 'الأمان']
+    ];
+    window.__FF_TABS = TABS;
+
+    const F = [
+      ['fa-mobile-screen', 'حساسية لكل هاتف', 'اختر جهازك واحصل على أرقام جاهزة', 'phones'],
+      ['fa-microchip', 'أداء ومعلومات الجهاز', 'خانة مستقلة لفحص الشاشة والأداء وتوليد حساسية', 'engine'],
+      ['fa-layer-group', '200 إعداد جاهز', 'حسب السلاح والفئة ومعدل الشاشة', 'options400'],
+      ['fa-gauge-high', 'جرافيكس وفريمات', 'إعدادات تقلل اللاج والسخونة', 'graphics'],
+      ['fa-bullseye', 'تدريب وأدوات', 'اختبار اللمس وحاسبة DPI', 'training'],
+      ['fa-gamepad', 'ربط بفري فاير', 'انسخ الأرقام وافتح اللعبة بضغطة', 'ffconnect']
+    ];
+
     const ART = [
       ['كيف تضبط الحساسية خطوة بخطوة', 'ابدأ بأرقام هاتفك الجاهزة ثم جرّب في وضع التدريب. إن تجاوز الإيم الرأس قلّل «العام» 5، وإن كان بطيئاً ارفعه 5. غيّر رقماً واحداً في كل مرة.'],
       ['رفع الفريمات بدون لاج', 'اختر جرافيكس ناعم أو قياسي، فعّل الإطارات العالية، أوقف الظلال، وأغلق تطبيقات الخلفية. واترك مساحة تخزين كافية.'],
@@ -692,118 +1180,270 @@
       ['حل سخونة الهاتف أثناء اللعب', 'خفّض الإطارات والسطوع، أزل الغطاء، ولا تلعب أثناء الشحن السريع. أعد تشغيل الهاتف أسبوعياً.'],
       ['Free Fire أم MAX؟', 'MAX يعطي صورة أوضح لكنه أثقل على الجهاز، والنسخة العادية أنسب للهواتف الضعيفة.']
     ];
-    const FAQ = [['هل يغيّر التطبيق ملفات اللعبة؟', 'لا. يعرض لك الأرقام فقط وتضعها أنت يدوياً داخل إعدادات اللعبة.'], ['هل الأرقام مضمونة؟', 'هي نقطة بداية تقديرية. عدّل ±5 حسب يدك وجهازك حتى يثبت الإيم.'], ['هل يعمل بدون إنترنت؟', 'الحسابات والبيانات محلية بلا سيرفرات، أما الخطوط والأيقونات فتُحمَّل من الإنترنت.'], ['كيف أبلغ عن مشكلة؟', 'من قسم «تواصل» تُرسل رسالة جاهزة إلى حمادا على واتساب.']];
-    const UPD = [['2.1', 'موقع متكامل: رئيسية، أدلة، بحث شامل، روابط مباشرة لكل قسم.'], ['2.0', 'شاشة تحميل، ربط فري فاير، 200 إعداد، مساعد ذكي، تواصل.'], ['1.0', 'قاعدة الهواتف، المحرك الذكي، التدريب والأدوات.']];
 
-    /* SEO / مشاركة */
-    const meta = (n, c, p) => { const m = document.createElement('meta'); m.setAttribute(p ? 'property' : 'name', n); m.content = c; document.head.appendChild(m) };
-    meta('description', 'حساسيات وجرافيكس فري فاير لكل هاتف: 200 إعداد جاهز، فحص ذكي للجهاز، أدوات تدريب ومساعد ذكي.');
-    meta('theme-color', '#0D0E12'); meta('og:title', 'FF PRO SENSI', 1); meta('og:description', 'حساسيات وجرافيكس فري فاير لكل هاتف', 1);
+    const FAQ = [
+      ['هل يغيّر التطبيق ملفات اللعبة؟', 'لا. يعرض لك الأرقام فقط وتضعها أنت يدوياً داخل إعدادات اللعبة.'],
+      ['هل الأرقام مضمونة؟', 'هي نقطة بداية تقديرية. عدّل ±5 حسب يدك وجهازك حتى يثبت الإيم.'],
+      ['هل يعمل بدون إنترنت؟', 'الحسابات والبيانات محلية بلا سيرفرات، أما الخطوط والأيقونات فتُحمَّل من الإنترنت.'],
+      ['كيف أبلغ عن مشكلة؟', 'من قسم «تواصل» تُرسل رسالة جاهزة إلى حمادا على واتساب.']
+    ];
 
-    /* الصفحة الرئيسية + الأدلة */
-    const stat = [[PHONES_DB.length + '+', 'هاتف مدعوم'], ['200', 'إعداد جاهز'], ['5', 'لهجات ولغات'], [ART.length, 'دليل ونصيحة']];
-    const lnk = (h, i, l) => `<a href="${h}" target="_blank" rel="noopener" class="${B2}"><i class="${i}"></i> ${l}</a>`;
-    document.querySelector('main').insertAdjacentHTML('beforeend', `
-    <section id="tab-home" class="tab-section hidden tab-content-anim space-y-6">
-      <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-bl from-[#2a0f1b] via-[#161821] to-[#0D0E12] p-6 sm:p-10">
-        <div class="absolute -top-16 -left-16 w-56 h-56 rounded-full bg-[#FF2A54]/20 blur-3xl"></div>
-        <div class="relative space-y-4 max-w-2xl">
-          <h2 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight">اضبط فري فاير على جهازك في دقيقة</h2>
-          <p class="text-sm sm:text-base text-gray-300 leading-relaxed">حساسيات وجرافيكس وأدوات تدريب ومساعد ذكي، مع تواصل مباشر مع حمادا.</p>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="switchTab('phones')" class="${B1}">اختر هاتفك</button>
-            <button onclick="switchTab('engine')" class="${B2}">افحص جهازي</button>
-            <button onclick="ffShare()" class="${B2}"><i class="fa-solid fa-share-nodes"></i> مشاركة</button>
-            <button id="ff-inst" onclick="ffInstall()" class="hidden ${B2}">تثبيت</button>
+    const UPD = [
+      ['2.2', 'تنظيم كامل لكل خانة وفصل معلومات وأداء الجهاز في مكان مستقل مع جودة عرض 4K/Retina.'],
+      ['2.1', 'موقع متكامل: رئيسية، أدلة، بحث شامل، روابط مباشرة لكل قسم.'],
+      ['2.0', 'شاشة تحميل، ربط فري فاير، 200 إعداد، مساعد ذكي، تواصل.']
+    ];
+
+    const stat = [
+      [PHONES_DB.length + '+', 'هاتف مدعوم'],
+      ['200', 'إعداد جاهز'],
+      ['5', 'لهجات ولغات'],
+      [ART.length, 'دليل ونصيحة']
+    ];
+
+    const lnk = (h, i, l) => `<a href="${h}" target="_blank" rel="noopener" class="${B2} inline-flex items-center gap-1.5"><i class="${i}"></i> <span>${l}</span></a>`;
+
+    $('main-content').insertAdjacentHTML('beforeend', `
+      <section id="tab-home" class="tab-section hidden tab-content-anim space-y-6">
+        <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-bl from-[#2a0f1b] via-[#141722] to-[#0B0C10] p-6 sm:p-10">
+          <div class="absolute -top-16 -left-16 w-64 h-64 rounded-full bg-[#FF2A54]/20 blur-3xl"></div>
+          <div class="relative space-y-4 max-w-2xl">
+            <h2 class="hero-title-4k font-extrabold text-white">اضبط فري فاير على جهازك في دقيقة</h2>
+            <p class="text-sm sm:text-base text-gray-300 leading-relaxed">حساسيات وجرافيكس وفحص أداء مستقل وأدوات تدريب ومساعد ذكي، مع تواصل مباشر مع حمادا.</p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="switchTab('phones')" class="${B1}">اختر هاتفك</button>
+              <button onclick="switchTab('engine')" class="${B2}">أداء ومعلومات الجهاز</button>
+              <button onclick="ffShare()" class="${B2} inline-flex items-center gap-1.5"><i class="fa-solid fa-share-nodes"></i> <span>مشاركة</span></button>
+              <button id="ff-inst" onclick="ffInstall()" class="hidden ${B2}">تثبيت</button>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">${stat.map(s => `<div class="${C} text-center"><div class="font-num text-3xl font-extrabold text-[#FFB800]">${s[0]}</div><div class="text-xs text-[#8E94A5] mt-1">${s[1]}</div></div>`).join('')}</div>
-      <div><h3 class="text-lg font-extrabold text-white mb-3">كل ما تحتاجه في مكان واحد</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${F.map(f => `<button onclick="switchTab('${f[3]}')" class="${C} text-right hover:border-[#FF2A54]/60 transition space-y-1.5"><i class="fa-solid ${f[0]} text-[#FF2A54] text-xl"></i><div class="text-sm font-extrabold text-white">${f[1]}</div><div class="text-xs text-[#8E94A5]">${f[2]}</div></button>`).join('')}</div></div>
-      <div class="${C} space-y-3"><h3 class="text-lg font-extrabold text-white">كيف يعمل؟</h3>${['اختر هاتفك أو افحص جهازك.', 'انسخ الأرقام بضغطة واحدة.', 'افتح فري فاير وضعها في الإعدادات.'].map((t, i) => `<div class="flex items-center gap-3"><span class="w-7 h-7 rounded-lg bg-[#FF2A54]/20 text-[#FF2A54] font-num font-bold flex items-center justify-center shrink-0">${i + 1}</span><p class="text-sm text-gray-200">${t}</p></div>`).join('')}</div>
-      <div class="${C} space-y-3"><h3 class="text-lg font-extrabold text-white">اقتراحات سريعة</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${PHONES_DB.slice(0, 4).map(p => `<button onclick="ffPick(${p.id})" class="bg-[#0D0E12] border border-white/5 hover:border-[#FF2A54] rounded-xl p-3 text-right"><div class="text-xs font-extrabold text-white truncate">${p.name}</div><div class="text-[11px] text-[#8E94A5] truncate">${p.cpu}</div></button>`).join('')}</div></div>
-      <div class="${C} space-y-3"><h3 class="text-lg font-extrabold text-white">آخر التحديثات</h3>${UPD.map(u => `<div class="flex gap-3"><span class="font-num text-[#FFB800] font-bold w-8 shrink-0">${u[0]}</span><p class="text-xs text-gray-300 leading-relaxed">${u[1]}</p></div>`).join('')}</div>
-      <div class="space-y-2"><h3 class="text-lg font-extrabold text-white">أسئلة شائعة</h3>${FAQ.map(q => `<details class="${C} group"><summary class="cursor-pointer list-none flex items-center justify-between text-sm font-bold text-white">${q[0]}<i class="fa-solid fa-chevron-down text-xs text-[#8E94A5] group-open:rotate-180 transition"></i></summary><p class="text-xs text-[#8E94A5] mt-2 leading-relaxed">${q[1]}</p></details>`).join('')}</div>
-      <div class="${C} space-y-3 text-center"><h3 class="text-lg font-extrabold text-white">انضم لمجتمع حمادا</h3><p class="text-xs text-[#8E94A5]">تابع الحساسيات الجديدة وأرسل شكواك أو اقتراحك.</p>
-        <div class="flex flex-wrap justify-center gap-2">${lnk(U.ch, 'fa-brands fa-whatsapp text-emerald-400', 'القناة')}${lnk(U.yt, 'fa-brands fa-youtube text-red-500', 'يوتيوب')}${lnk(U.tt, 'fa-brands fa-tiktok', 'تيك توك')}<button onclick="switchTab('contact')" class="${B1}">شكوى أو اقتراح</button></div></div>
-    </section>
-    <section id="tab-guides" class="tab-section hidden tab-content-anim space-y-3">
-      <h2 class="text-lg font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-book-open text-[#FFB800]"></i>الأدلة والنصائح</h2>
-      ${ART.map((a, i) => `<details id="art-${i}" class="${C} group"><summary class="cursor-pointer list-none flex items-center justify-between text-sm font-extrabold text-white">${a[0]}<i class="fa-solid fa-chevron-down text-xs text-[#8E94A5] group-open:rotate-180 transition"></i></summary><p class="text-xs text-[#8E94A5] mt-2 leading-relaxed">${a[1]}</p></details>`).join('')}
-    </section>`);
 
-    /* التذييل */
-    document.querySelector('main').insertAdjacentHTML('afterend', `
-    <footer class="max-w-5xl mx-auto px-4 pt-8 pb-4 mt-6 border-t border-white/5 text-xs text-[#8E94A5] space-y-4">
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-        <div class="col-span-2 sm:col-span-1 space-y-1.5"><div class="font-num text-base font-extrabold text-white">FF PRO <span class="text-[#FF2A54]">SENSI</span></div><p>أداة مجانية لضبط حساسية وجرافيكس فري فاير.</p></div>
-        <div class="space-y-1.5"><div class="font-bold text-white">الأقسام</div>${['phones', 'guides', 'tools', 'ffconnect'].map(k => `<a href="#${k}" class="block hover:text-white">${TABS.find(t => t[0] === k)[1]}</a>`).join('')}</div>
-        <div class="space-y-1.5"><div class="font-bold text-white">تابعنا</div><a href="${U.ch}" target="_blank" rel="noopener" class="block hover:text-white">قناة واتساب</a><a href="${U.yt}" target="_blank" rel="noopener" class="block hover:text-white">يوتيوب</a><a href="${U.tt}" target="_blank" rel="noopener" class="block hover:text-white">تيك توك</a></div>
-      </div>
-      <p class="leading-relaxed">Free Fire علامة تجارية مملوكة لشركة Garena، وهذا الموقع غير رسمي وغير تابع لها. الأرقام تقديرية وتختلف حسب جهازك ويدك.</p>
-      <p>© 2026 FF PRO SENSI — حمادا</p>
-    </footer>`);
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          ${stat.map(s => `
+            <div class="uhd-card rounded-2xl p-4 text-center">
+              <div class="font-num text-3xl font-extrabold text-[#FFB800]">${s[0]}</div>
+              <div class="text-xs text-[#94A3B8] mt-1">${s[1]}</div>
+            </div>
+          `).join('')}
+        </div>
 
-    /* قائمة علوية للشاشات الكبيرة + زر البحث + شريط التقدم */
-    const nb = (t, i, l) => `<button onclick="switchTab('${t}', this)" data-tab="${t}" class="nav-item flex-1 min-w-[68px] flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[#8E94A5] hover:text-white transition"><i class="fa-solid ${i} text-base mb-1"></i><span class="text-[11px] font-bold">${l}</span></button>`;
-    document.querySelector('nav > div').insertAdjacentHTML('afterbegin', nb('home', 'fa-house', 'الرئيسية'));
+        <div>
+          <h3 class="text-lg font-extrabold text-white mb-3">كل ما تحتاجه في خانة مستقلة</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${F.map(f => `
+              <button onclick="switchTab('${f[3]}')" class="uhd-card rounded-2xl p-4 text-right hover:border-[#FF2A54]/60 transition space-y-1.5">
+                <i class="fa-solid ${f[0]} text-[#FF2A54] text-xl"></i>
+                <div class="text-sm font-extrabold text-white">${f[1]}</div>
+                <div class="text-xs text-[#94A3B8]">${f[2]}</div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="uhd-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-lg font-extrabold text-white">كيف يعمل؟</h3>
+          ${['اختر هاتفك أو افحص أداء جهازك في خانه المحرك.', 'انسخ الأرقام أو طبّق التوليفة بضغطة واحدة.', 'افتح فري فاير وضعها في الإعدادات.'].map((t, i) => `
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-lg bg-[#FF2A54]/20 text-[#FF2A54] font-num font-bold flex items-center justify-center shrink-0">${i + 1}</span>
+              <p class="text-sm text-gray-200">${t}</p>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="uhd-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-lg font-extrabold text-white">اقتراحات سريعة</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${PHONES_DB.slice(0, 4).map(p => `
+              <button onclick="ffPick(${p.id})" class="uhd-panel border-white/5 hover:border-[#FF2A54] rounded-xl p-3 text-right transition">
+                <div class="text-xs font-extrabold text-white truncate">${p.name}</div>
+                <div class="text-[11px] text-[#94A3B8] truncate">${p.cpu}</div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="uhd-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-lg font-extrabold text-white">آخر التحديثات</h3>
+          ${UPD.map(u => `
+            <div class="flex gap-3">
+              <span class="font-num text-[#FFB800] font-bold w-10 shrink-0">${u[0]}</span>
+              <p class="text-xs text-gray-300 leading-relaxed">${u[1]}</p>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-lg font-extrabold text-white">أسئلة شائعة</h3>
+          ${FAQ.map(q => `
+            <details class="uhd-card rounded-2xl p-4 group">
+              <summary class="cursor-pointer list-none flex items-center justify-between text-sm font-bold text-white">
+                <span>${q[0]}</span>
+                <i class="fa-solid fa-chevron-down text-xs text-[#94A3B8] group-open:rotate-180 transition"></i>
+              </summary>
+              <p class="text-xs text-[#94A3B8] mt-2 leading-relaxed">${q[1]}</p>
+            </details>
+          `).join('')}
+        </div>
+
+        <div class="uhd-card rounded-2xl p-5 space-y-3 text-center">
+          <h3 class="text-lg font-extrabold text-white">انضم لمجتمع حمادا</h3>
+          <p class="text-xs text-[#94A3B8]">تابع الحساسيات الجديدة وأرسل شكواك أو اقتراحك.</p>
+          <div class="flex flex-wrap justify-center gap-2">
+            ${lnk(U.ch, 'fa-brands fa-whatsapp text-emerald-400', 'القناة')}
+            ${lnk(U.yt, 'fa-brands fa-youtube text-red-500', 'يوتيوب')}
+            ${lnk(U.tt, 'fa-brands fa-tiktok', 'تيك توك')}
+            <button onclick="switchTab('contact')" class="${B1}">شكوى أو اقتراح</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-guides" class="tab-section hidden tab-content-anim space-y-3">
+        <h2 class="text-lg font-extrabold text-white flex items-center gap-2"><i class="fa-solid fa-book-open text-[#FFB800]"></i>الأدلة والنصائح</h2>
+        ${ART.map((a, i) => `
+          <details id="art-${i}" class="uhd-card rounded-2xl p-4 group">
+            <summary class="cursor-pointer list-none flex items-center justify-between text-sm font-extrabold text-white">
+              <span>${a[0]}</span>
+              <i class="fa-solid fa-chevron-down text-xs text-[#94A3B8] group-open:rotate-180 transition"></i>
+            </summary>
+            <p class="text-xs text-[#94A3B8] mt-2 leading-relaxed">${a[1]}</p>
+          </details>
+        `).join('')}
+      </section>
+    `);
+
+    $('main-content').insertAdjacentHTML('afterend', `
+      <footer class="max-w-6xl mx-auto px-4 pt-8 pb-6 mt-6 border-t border-white/10 text-xs text-[#94A3B8] space-y-4">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+          <div class="col-span-2 sm:col-span-1 space-y-1.5">
+            <div class="font-num text-base font-extrabold text-white">FF PRO <span class="text-[#FF2A54]">SENSI</span></div>
+            <p>أداة مجانية لضبط حساسية وجرافيكس فري فاير وفحص أداء الجهاز.</p>
+          </div>
+          <div class="space-y-1.5">
+            <div class="font-bold text-white">الأقسام</div>
+            ${['home', 'phones', 'engine', 'guides', 'tools', 'ffconnect'].map(k => `<button onclick="switchTab('${k}')" class="block hover:text-white text-right">${TABS.find(t => t[0] === k)[1]}</button>`).join('')}
+          </div>
+          <div class="space-y-1.5">
+            <div class="font-bold text-white">تابعنا</div>
+            <a href="${U.ch}" target="_blank" rel="noopener" class="block hover:text-white">قناة واتساب</a>
+            <a href="${U.yt}" target="_blank" rel="noopener" class="block hover:text-white">يوتيوب</a>
+            <a href="${U.tt}" target="_blank" rel="noopener" class="block hover:text-white">تيك توك</a>
+          </div>
+        </div>
+        <p class="leading-relaxed">Free Fire علامة تجارية مملوكة لشركة Garena، وهذا الموقع غير رسمي وغير تابع لها. الأرقام تقديرية وتختلف حسب جهازك ويدك.</p>
+        <p>© 2026 FF PRO SENSI — حمادا</p>
+      </footer>
+    `);
+
+    const nb = (t, i, l) => `<button onclick="switchTab('${t}', this)" data-tab="${t}" class="nav-item flex-1 min-w-[68px] flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[#94A3B8] hover:text-white border border-transparent transition"><i class="fa-solid ${i} text-base mb-1"></i><span class="text-[11px] font-bold">${l}</span></button>`;
+    document.querySelector('#bottom-nav > div').insertAdjacentHTML('afterbegin', nb('home', 'fa-house', 'الرئيسية'));
     const sf = document.querySelector('.nav-item[data-tab="safety"]');
     if (sf) sf.insertAdjacentHTML('beforebegin', nb('guides', 'fa-book-open', 'الأدلة'));
-    document.querySelector('body > nav').classList.add('md:hidden');
-    document.querySelector('header').insertAdjacentHTML('beforeend', `<div class="hidden md:block max-w-5xl mx-auto pt-2"><div id="ff-top" class="flex flex-wrap gap-1">${TABS.map(t => `<button data-t="${t[0]}" onclick="switchTab('${t[0]}')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-[#8E94A5] hover:text-white transition">${t[1]}</button>`).join('')}</div></div>`);
-    $('dialect-select').closest('.flex').insertAdjacentHTML('afterbegin', `<button onclick="openSearch()" aria-label="بحث" class="bg-[#161821] hover:bg-[#1D202C] border border-white/10 w-9 h-9 rounded-xl text-[#8E94A5]"><i class="fa-solid fa-magnifying-glass"></i></button>`);
-    document.body.insertAdjacentHTML('beforeend', `
-    <div id="ff-prog" class="fixed top-0 right-0 h-0.5 bg-[#FF2A54] z-[70]" style="width:0"></div>
-    <button id="ff-up" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="للأعلى" class="hidden fixed bottom-24 right-4 z-40 w-11 h-11 rounded-full bg-[#161821] border border-white/15 text-white"><i class="fa-solid fa-chevron-up"></i></button>
-    <div id="sr-modal" class="fixed inset-0 z-[65] bg-black/75 backdrop-blur-sm hidden items-start justify-center p-4 pt-16">
-      <div class="bg-[#161821] border border-white/15 rounded-2xl w-full max-w-md p-3 space-y-2">
-        <div class="flex gap-2"><input id="sr-in" oninput="ffSearch()" placeholder="ابحث عن هاتف أو قسم أو دليل..." class="flex-1 min-w-0 bg-[#0D0E12] border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#FF2A54]"><button onclick="closeModal('sr-modal')" class="text-[#8E94A5] px-2"><i class="fa-solid fa-xmark"></i></button></div>
-        <div id="sr-list" class="space-y-1 max-h-80 overflow-y-auto"></div>
-      </div>
-    </div>`);
-    addEventListener('scroll', () => { const h = document.documentElement; $('ff-prog').style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100 + '%'; $('ff-up').classList.toggle('hidden', h.scrollTop < 400) }, { passive: true });
 
-    /* البحث الشامل */
-    window.openSearch = () => { openModal('sr-modal'); $('sr-in').value = ''; ffSearch(); setTimeout(() => $('sr-in').focus(), 50) };
+    $('bottom-nav').classList.add('md:hidden');
+    $('main-header').insertAdjacentHTML('beforeend', `
+      <div class="hidden md:block max-w-6xl mx-auto pt-2.5 border-t border-white/5 mt-2">
+        <div id="ff-top" class="flex flex-wrap gap-1">
+          ${TABS.map(t => `<button data-t="${t[0]}" onclick="switchTab('${t[0]}')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-[#94A3B8] hover:text-white transition">${t[1]}</button>`).join('')}
+        </div>
+      </div>
+    `);
+
+    document.body.insertAdjacentHTML('beforeend', `
+      <button id="ff-up" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="للأعلى" class="hidden fixed bottom-24 right-4 z-40 w-11 h-11 rounded-full uhd-card text-white shadow-lg">
+        <i class="fa-solid fa-chevron-up"></i>
+      </button>
+      <div id="sr-modal" class="fixed inset-0 z-[65] bg-black/75 backdrop-blur-sm hidden items-start justify-center p-4 pt-16">
+        <div class="uhd-card rounded-2xl w-full max-w-md p-3 space-y-2">
+          <div class="flex gap-2">
+            <input id="sr-in" oninput="ffSearch()" placeholder="ابحث عن هاتف أو قسم أو دليل..." class="flex-1 min-w-0 uhd-panel rounded-xl px-3 py-2.5 text-sm text-white outline-none focus:border-[#FF2A54]" />
+            <button onclick="closeModal('sr-modal')" class="text-[#94A3B8] hover:text-white px-2"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div id="sr-list" class="space-y-1 max-h-80 overflow-y-auto"></div>
+        </div>
+      </div>
+    `);
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const maxScroll = Math.max(1, h.scrollHeight - h.clientHeight);
+      if ($('ff-prog')) $('ff-prog').style.width = (h.scrollTop / maxScroll) * 100 + '%';
+      if ($('ff-up')) $('ff-up').classList.toggle('hidden', h.scrollTop < 400);
+    }, { passive: true });
+
+    window.openSearch = () => {
+      openModal('sr-modal');
+      if ($('sr-in')) $('sr-in').value = '';
+      ffSearch();
+      setTimeout(() => { if ($('sr-in')) $('sr-in').focus(); }, 50);
+    };
+
     window.ffSearch = () => {
-      const q = nz($('sr-in').value);
+      const q = nz($('sr-in') ? $('sr-in').value : '');
       const all = [
         ...TABS.map(t => ({ t: t[1], s: 'قسم', f: () => switchTab(t[0]) })),
-        ...PHONES_DB.map(p => ({ t: p.name, s: p.cpu, f: () => { selectPhone(p); switchTab('phones') } })),
-        ...ART.map((a, i) => ({ t: a[0], s: 'دليل', f: () => { switchTab('guides'); $('art-' + i).open = true } }))
+        ...PHONES_DB.map(p => ({ t: p.name, s: p.cpu, f: () => { selectPhone(p.id); switchTab('phones'); } })),
+        ...ART.map((a, i) => ({ t: a[0], s: 'دليل', f: () => { switchTab('guides'); if ($('art-' + i)) $('art-' + i).open = true; } }))
       ];
       window.__sr = (q ? all.filter(x => nz(x.t + ' ' + x.s).includes(q)) : all).slice(0, 8);
-      $('sr-list').innerHTML = window.__sr.map((x, i) => `<button onclick="srGo(${i})" class="w-full text-right bg-[#0D0E12] hover:bg-[#1D202C] rounded-xl p-2.5"><div class="text-xs font-bold text-white truncate">${x.t}</div><div class="text-[11px] text-[#8E94A5] truncate">${x.s}</div></button>`).join('') || '<p class="text-xs text-[#8E94A5] text-center py-4">لا توجد نتائج</p>';
+      if ($('sr-list')) {
+        $('sr-list').innerHTML = window.__sr.map((x, i) => `
+          <button onclick="srGo(${i})" class="w-full text-right uhd-panel hover:bg-[#1B1F2E] rounded-xl p-2.5 transition">
+            <div class="text-xs font-bold text-white truncate">${x.t}</div>
+            <div class="text-[11px] text-[#94A3B8] truncate">${x.s}</div>
+          </button>
+        `).join('') || '<p class="text-xs text-[#94A3B8] text-center py-4">لا توجد نتائج</p>';
+      }
     };
-    window.srGo = i => { closeModal('sr-modal'); window.__sr[i].f() };
-    addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch() } if (e.key === 'Escape') closeModal('sr-modal') });
 
-    /* مشاركة / تثبيت / اختيار هاتف */
+    window.srGo = i => {
+      closeModal('sr-modal');
+      if (window.__sr && window.__sr[i]) window.__sr[i].f();
+    };
+
+    window.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openSearch();
+      }
+      if (e.key === 'Escape') {
+        closeModal('sr-modal');
+        closeModal('ai-modal');
+        closeModal('ff-dialog');
+      }
+    });
+
     let dp;
-    addEventListener('beforeinstallprompt', e => { e.preventDefault(); dp = e; $('ff-inst').classList.remove('hidden') });
-    window.ffInstall = () => { if (dp) dp.prompt() };
-    window.ffShare = () => { const d = { title: 'FF PRO SENSI', text: 'حساسيات وجرافيكس فري فاير لكل هاتف', url: location.href }; if (navigator.share) navigator.share(d).catch(() => {}); else copyTextValue(location.href, 'رابط الموقع') };
-    window.ffPick = id => { selectPhone(PHONES_DB.find(p => p.id === id)); switchTab('phones') };
-
-    /* التوجيه بالروابط (#phones ...) وعنوان الصفحة */
-    let cur = '';
-    const _s = window.switchTab;
-    window.switchTab = (t, b) => {
-      cur = t; _s(t, b);
-      document.querySelector('main > section:first-child').classList.toggle('hidden', t === 'home');
-      document.querySelectorAll('#ff-top button').forEach(x => { const a = x.dataset.t === t; x.classList.toggle('text-[#FF2A54]', a); x.classList.toggle('bg-[#FF2A54]/10', a); x.classList.toggle('text-[#8E94A5]', !a) });
-      const tl = TABS.find(x => x[0] === t); document.title = (tl ? tl[1] + ' | ' : '') + 'FF PRO SENSI';
-      if (location.hash.slice(1) !== t) location.hash = t;
-      scrollTo(0, 0);
-      const ab = document.querySelector('.nav-item.active-nav'); if (ab && ab.scrollIntoView) ab.scrollIntoView({ inline: 'center', block: 'nearest' });
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      dp = e;
+      if ($('ff-inst')) $('ff-inst').classList.remove('hidden');
+    });
+    window.ffInstall = () => { if (dp) dp.prompt(); };
+    window.ffShare = () => {
+      const d = { title: 'FF PRO SENSI', text: 'حساسيات وجرافيكس فري فاير لكل هاتف', url: location.href };
+      if (navigator.share) navigator.share(d).catch(() => {});
+      else copyTextValue(location.href, 'رابط الموقع');
     };
-    addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && h !== cur && $('tab-' + h)) switchTab(h) });
+    window.ffPick = id => {
+      selectPhone(Number(id));
+      switchTab('phones');
+    };
+
+    const sd = localStorage.getItem('ff_dialect');
+    if (sd && DIALECTS[sd]) {
+      $('dialect-select').value = sd;
+      changeDialect(sd, true);
+    }
+
+    window.addEventListener('hashchange', () => {
+      const h = location.hash.slice(1);
+      if (h && h !== currentTabName && $('tab-' + h)) switchTab(h);
+    });
+
     const h0 = location.hash.slice(1);
     switchTab($('tab-' + h0) ? h0 : 'home');
   })();
   </script>
 </body>
 </html>
-```
